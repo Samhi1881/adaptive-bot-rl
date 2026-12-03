@@ -55,7 +55,8 @@ def cmd_run(a):
         env = MultiGatewayEnv(TRAIN, split="train", length=LENGTH)
         agent = CoopAgent(CoopConfig(mixer=LEARNERS[name], seed=seed, eps_decay_steps=int(0.6 * EPISODES * LENGTH)))
         hist = train_joint(agent, env, EPISODES, seed=seed)
-        res = {"name": name, "seed": seed, "train_reward_last20": float(np.mean([h["reward"] for h in hist[-20:]])), **evaluate_all(agent)}
+        res = {"name": name, "seed": seed, "train_reward_last20": float(np.mean([h["reward"] for h in hist[-20:]])),
+               "training_history": hist, **evaluate_all(agent)}
         with open(OUT / f"runs_shard{i}.jsonl", "a") as f:
             f.write(json.dumps(res, default=lambda o: None if o != o else float(o)) + "\n")
         print(f"{name:5s} seed={seed} val={res['val']['mean_episode_reward']:6.2f} test={res['test_seen']['mean_episode_reward']:6.2f} "
