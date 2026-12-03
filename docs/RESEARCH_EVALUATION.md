@@ -23,7 +23,7 @@ python -m experiments.multi_agent_experiment run --shard 0/1
 python -m experiments.adaptive_experiment --seeds 0,1,2
 
 # Optional real IoT-SFC replay, only after official data preprocessing
-python -m data_pipeline.preprocess
+python -m data_pipeline.preprocess --raw data/raw/iot_sfc_v8/iot_dataset_v7.csv --out data/processed/iot_sfc_v8
 python -m experiments.phase4_real run --shard 0/1
 ```
 
