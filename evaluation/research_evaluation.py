@@ -290,6 +290,30 @@ def save_tables(runs, marl, real_runs):
     ma = multi_agent_rows(marl)
     csv_write(OUT / "multi_agent_results.csv", ma, list(ma[0]))
     csv_write(OUT / "statistical_summary.csv", stat, list(stat[0]) if stat else ["Algorithm"])
+    # Paired comparisons use matched training seeds; evaluation episodes are not independent replicates.
+    paired_rows = []
+    for study_name, group_runs in (("phase4", runs), ("phase6", marl)):
+        names = sorted({r.get("name") for r in group_runs})
+        for i, left in enumerate(names):
+            for right in names[i + 1:]:
+                left_by_seed = {r["seed"]: r for r in group_runs if r.get("name") == left}
+                right_by_seed = {r["seed"]: r for r in group_runs if r.get("name") == right}
+                common = sorted(set(left_by_seed) & set(right_by_seed))
+                if len(common) < 2:
+                    continue
+                for split in ("val", "test_seen", "test_unseen"):
+                    result = paired_comparison(
+                        [left_by_seed[k].get(split, {}).get("mean_episode_reward", np.nan) for k in common],
+                        [right_by_seed[k].get(split, {}).get("mean_episode_reward", np.nan) for k in common])
+                    paired_rows.append({"Study": study_name, "Algorithm A": left, "Algorithm B": right,
+                                        "Split": split, **result})
+    if paired_rows:
+        for split in ("val", "test_seen", "test_unseen"):
+            idx = [i for i, row in enumerate(paired_rows) if row["Split"] == split]
+            adjusted = holm([paired_rows[i]["t_p"] for i in idx])
+            for i, p_adj in zip(idx, adjusted):
+                paired_rows[i]["Holm adjusted t p"] = p_adj
+        csv_write(OUT / "paired_algorithm_tests.csv", paired_rows, list(paired_rows[0]))
     if real_runs:
         rr, ss = algorithm_tables(real_runs)
         csv_write(OUT / "real_data_algorithm_comparison.csv", rr, list(rr[0]) if rr else ["Algorithm"])
