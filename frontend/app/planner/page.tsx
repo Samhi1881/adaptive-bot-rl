@@ -48,16 +48,16 @@ export default function Planner() {
           {[["01","Tabular baselines","Q-Learning · SARSA"],["02","Deep RL baselines","DQN · Double DQN · PER · Dueling"],["03","Advanced ablations","Architecture · exploration · reward"],["04","Multi-agent learning","IQL · QMIX"],["05","Final evaluation","Held-out tests · seeds · leaderboard"]].map(([n,t,d]) => <div key={n} className="rounded-lg border border-line bg-raised p-3"><div className="text-xs text-s1 font-semibold">{n}</div><div className="font-medium text-sm mt-2">{t}</div><div className="text-xs text-mute mt-1">{d}</div></div>)}
         </div>
       </Card>
-      <Card title="Phase 2 · Single-Agent RL" right={<Badge tone="info">6 agents</Badge>}>
+      <Card title="Phase 2 · Single-Agent RL" right={<Badge tone="mute">6 agents</Badge>}>
         <p className="text-sm text-mute mb-3">Establish tabular and deep-learning baselines before introducing advanced variants.</p>
         <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-3">
-          {phase2.map((a,i) => <div key={a.id} className="rounded-lg border border-line bg-raised p-3 flex flex-col gap-2"><div className="flex items-start justify-between gap-2"><div><div className="text-xs text-mute">P2 · {String(i+1).padStart(2,"0")}</div><div className="font-semibold mt-1">{a.name}</div></div><State ready={implemented.has(a.id)}/></div><div className="text-xs text-s1">{a.family}</div><p className="text-sm text-mute flex-1">{a.detail}</p><Link href="/training?phase=phase2" className="text-sm text-s1 hover:underline">Open training lab →</Link></div>)}
+          {phase2.map((a,i) => <div key={a.id} className="rounded-lg border border-line bg-raised p-3 flex flex-col gap-2"><div className="flex items-start justify-between gap-2"><div><div className="text-xs text-mute">P2 · {String(i+1).padStart(2,"0")}</div><div className="font-semibold mt-1">{a.name}</div></div><State ready={implemented.has(a.id)}/></div><div className="text-xs text-s1">{a.family}</div><p className="text-sm text-mute flex-1">{a.detail}</p><Link href="/training" className="text-sm text-s1 hover:underline">Open training lab →</Link></div>)}
         </div>
       </Card>
-      <Card title="Phase 4 · Advanced experiments" right={<Badge tone="discovery">7 configurations</Badge>}>
+      <Card title="Phase 4 · Advanced experiments" right={<Badge tone="warn">7 configurations</Badge>}>
         <p className="text-sm text-mute mb-3">Reuse Phase 2 baselines. Additional entries isolate architecture, exploration and reward-design effects.</p>
         <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-3">
-          {phase4.map((a:any,i:number) => <div key={a.value} className="rounded-lg border border-line bg-raised p-3 flex flex-col gap-2"><div className="flex items-start justify-between gap-2"><div><div className="text-xs text-mute">P4 · {String(i+1).padStart(2,"0")}</div><div className="font-semibold mt-1">{a.label}</div></div><State ready={true}/></div><p className="text-sm text-mute flex-1">{phase4Notes[a.value] ?? "Registered Phase 4 experiment configuration."}</p><div className="text-xs text-mute">Agent: {a.agent} · Reward: {a.reward}</div><Link href="/training?phase=phase4" className="text-sm text-s1 hover:underline">Open training lab →</Link></div>)}
+          {phase4.map((a:any,i:number) => <div key={a.value} className="rounded-lg border border-line bg-raised p-3 flex flex-col gap-2"><div className="flex items-start justify-between gap-2"><div><div className="text-xs text-mute">P4 · {String(i+1).padStart(2,"0")}</div><div className="font-semibold mt-1">{a.label}</div></div><State ready={true}/></div><p className="text-sm text-mute flex-1">{phase4Notes[a.value] ?? "Registered Phase 4 experiment configuration."}</p><div className="text-xs text-mute">Agent: {a.agent} · Reward: {a.reward}</div><Link href="/training" className="text-sm text-s1 hover:underline">Open training lab →</Link></div>)}
         </div>
         {!phase4.length && <Note>Waiting for the backend experiment registry.</Note>}
       </Card>
