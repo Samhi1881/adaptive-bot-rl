@@ -245,11 +245,23 @@ def multi_agent_rows(runs):
         rs = [r for r in runs if r.get("name") == name]
         for split in ("val", "test_seen", "test_unseen"):
             metrics = [r.get(split, {}) for r in rs]
-            rows.append({"Gateway": "team policy: " + str(name), "Individual Reward": mean_sd([m.get("mean_episode_reward") for m in metrics])["mean"],
-                         "Mitigation Rate": mean_sd([m.get("mitigation_rate") for m in metrics])["mean"],
-                         "FPR": mean_sd([m.get("false_positive_rate") for m in metrics])["mean"],
-                         "Action Distribution": None, "Evaluation Split": split,
-                         "Availability": "team-level reward is shared identically by all gateways; individual gateway reward attribution is not separately defined"})
+            gateway_ids = sorted({g.get("gateway") for m in metrics for g in m.get("gateway_metrics", []) if g.get("gateway")})
+            if gateway_ids:
+                for gateway in gateway_ids:
+                    records = [g for m in metrics for g in m.get("gateway_metrics", []) if g.get("gateway") == gateway]
+                    action_names = sorted({a for g in records for a in g.get("action_distribution", {})})
+                    action_dist = {a: mean_sd([g.get("action_distribution", {}).get(a) for g in records])["mean"] for a in action_names}
+                    rows.append({"Gateway": f"{name}/{gateway}", "Individual Reward": mean_sd([g.get("individual_reward_mean") for g in records])["mean"],
+                                 "Mitigation Rate": mean_sd([g.get("mitigation_rate") for g in records])["mean"],
+                                 "FPR": mean_sd([g.get("false_positive_rate") for g in records])["mean"],
+                                 "Action Distribution": json.dumps(action_dist, sort_keys=True), "Evaluation Split": split,
+                                 "Availability": "per-gateway outcomes aggregated over evaluation seeds; reward is shared team reward"})
+            else:
+                rows.append({"Gateway": "team policy: " + str(name), "Individual Reward": mean_sd([m.get("mean_episode_reward") for m in metrics])["mean"],
+                             "Mitigation Rate": mean_sd([m.get("mitigation_rate") for m in metrics])["mean"],
+                             "FPR": mean_sd([m.get("false_positive_rate") for m in metrics])["mean"],
+                             "Action Distribution": None, "Evaluation Split": split,
+                             "Availability": "legacy saved run without gateway attribution"})
     return rows
 
 def save_tables(runs, marl, real_runs):
