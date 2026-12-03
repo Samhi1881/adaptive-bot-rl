@@ -36,7 +36,9 @@ class Session:
     def step(self, action: Optional[int] = None) -> dict:
         if self.done:
             raise ValueError("episode finished; start a new session")
+        inference_start = time.perf_counter()
         agent_action = int(self.agent.act(self.obs, greedy=True))
+        inference_ms = (time.perf_counter() - inference_start) * 1000.0
         a = agent_action if action is None else int(action)
         before = _obs_dict(self.env, self.obs)
         q = _q(self.agent, self.obs)
@@ -47,7 +49,8 @@ class Session:
                "reward_components": {k: round(float(v), 4) for k, v in info["reward_components"].items()},
                "next_state": _obs_dict(self.env, nxt), "outcome": info["outcome"],
                "truth": {"attack_type": info["attack_type"], "legit_class": info["legit_class"]},
-               "latency_ms": round(float(info["latency_ms"]), 2), "terminated": bool(term), "truncated": bool(trunc),
+               "latency_ms": round(float(info["latency_ms"]), 2), "inference_ms": round(float(inference_ms), 3),
+               "terminated": bool(term), "truncated": bool(trunc),
                "return_so_far": round(self.total, 4)}
         self.obs, self.t, self.done = nxt, self.t + 1, bool(term or trunc)
         return rec
