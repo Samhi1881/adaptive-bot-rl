@@ -119,8 +119,16 @@ def algorithm_tables(runs):
         })
         stat_rows.append({
             "Algorithm": name, "Number of Seeds": test["n"],
-            "Mean Return": test["mean"], "Standard Deviation": test["sd"],
-            "95% CI Lower": test["lo"], "95% CI Upper": test["hi"],
+            "Mean Return": test["mean"], "Return SD": test["sd"],
+            "Return 95% CI Lower": test["lo"], "Return 95% CI Upper": test["hi"],
+            "Mitigation Mean": mit["mean"], "Mitigation SD": mit["sd"],
+            "Mitigation 95% CI Lower": mit["lo"], "Mitigation 95% CI Upper": mit["hi"],
+            "FPR Mean": fpr["mean"], "FPR SD": fpr["sd"],
+            "FPR 95% CI Lower": fpr["lo"], "FPR 95% CI Upper": fpr["hi"],
+            "Inference Latency Mean ms": lat["mean"], "Inference Latency SD ms": lat["sd"],
+            "Inference Latency 95% CI Lower ms": lat["lo"], "Inference Latency 95% CI Upper ms": lat["hi"],
+            "Robustness Gap Mean": gap["mean"], "Robustness Gap SD": gap["sd"],
+            "Robustness Gap 95% CI Lower": gap["lo"], "Robustness Gap 95% CI Upper": gap["hi"],
             "Evaluation Split": "test_seen", "Source": "synthetic simulator",
         })
     return rows, stat_rows
@@ -289,8 +297,16 @@ def save_tables(runs, marl, real_runs):
                      "Robustness Gap": gap["mean"], "Inference Latency ms": lat["mean"],
                      "n_training_seeds": len(rs), "Source": "synthetic multi-agent simulator; shared team reward"})
         stat.append({"Algorithm": name.upper() + " (team)", "Number of Seeds": test["n"],
-                     "Mean Return": test["mean"], "Standard Deviation": test["sd"],
-                     "95% CI Lower": test["lo"], "95% CI Upper": test["hi"],
+                     "Mean Return": test["mean"], "Return SD": test["sd"],
+                     "Return 95% CI Lower": test["lo"], "Return 95% CI Upper": test["hi"],
+                     "Mitigation Mean": mit["mean"], "Mitigation SD": mit["sd"],
+                     "Mitigation 95% CI Lower": mit["lo"], "Mitigation 95% CI Upper": mit["hi"],
+                     "FPR Mean": fpr["mean"], "FPR SD": fpr["sd"],
+                     "FPR 95% CI Lower": fpr["lo"], "FPR 95% CI Upper": fpr["hi"],
+                     "Inference Latency Mean ms": lat["mean"], "Inference Latency SD ms": lat["sd"],
+                     "Inference Latency 95% CI Lower ms": lat["lo"], "Inference Latency 95% CI Upper ms": lat["hi"],
+                     "Robustness Gap Mean": gap["mean"], "Robustness Gap SD": gap["sd"],
+                     "Robustness Gap 95% CI Lower": gap["lo"], "Robustness Gap 95% CI Upper": gap["hi"],
                      "Evaluation Split": "test_seen", "Source": "synthetic multi-agent simulator"})
     csv_write(OUT / "algorithm_comparison.csv", algo, list(algo[0]) if algo else ["Algorithm"])
     metric_rows = metric_definition_rows(algo)
