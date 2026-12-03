@@ -32,6 +32,7 @@ export default function Training() {
   const trainingConfigs = phase === "phase2" ? phase2Configs : phase4Configs;
   const eps = events.filter((e) => e.type === "episode");
   const last = eps[eps.length - 1];
+  const selectedConfig = trainingConfigs.find((item: any) => item.value === agent) ?? trainingConfigs[0];
   const hyper = () => {
     const out: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(hp)) {
@@ -41,7 +42,6 @@ export default function Training() {
     }
     return out;
   };
-  const selectedConfig = trainingConfigs.find((item: any) => item.value === agent) ?? trainingConfigs[0];
   const start = async () => {
     setErr(null);
     try {
