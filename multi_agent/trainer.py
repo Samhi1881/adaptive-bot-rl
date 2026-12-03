@@ -41,6 +41,7 @@ def run_joint_episode(env: MultiGatewayEnv, agent, seed: int, learn: bool = Fals
     state = env.state()
     ret, steps, losses = 0.0, 0, []
     acts_count = np.zeros((len(names), len(ACTION_NAMES)))
+    per_gateway = [dict(tp=0.0, fn=0.0, fp=0.0, tn=0.0) for _ in names]
     agg = dict(mal_blocked=0.0, mal_offered=0.0, legit_blocked=0.0, legit_offered=0.0, latency=0.0)
     terminated = False
     while True:
@@ -57,6 +58,10 @@ def run_joint_episode(env: MultiGatewayEnv, agent, seed: int, learn: bool = Fals
         for i, a in enumerate(names):
             acts_count[i, actions[i]] += 1
             o = info[a]["outcome"]
+            per_gateway[i]["tp"] += o["mal_blocked"]
+            per_gateway[i]["fn"] += o["mal_passed"]
+            per_gateway[i]["fp"] += o["legit_blocked"]
+            per_gateway[i]["tn"] += o["legit_served"]
             agg["mal_blocked"] += o["mal_blocked"]; agg["mal_offered"] += o["mal_offered"]
             agg["legit_blocked"] += o["legit_blocked"]; agg["legit_offered"] += o["legit_offered"]
         agg["latency"] += info[names[0]]["latency_ms"]
@@ -66,17 +71,41 @@ def run_joint_episode(env: MultiGatewayEnv, agent, seed: int, learn: bool = Fals
         if done_term or done_trunc:
             break
         obs, state = nobs, nstate
+    gateway_metrics = []
+    for i, name in enumerate(names):
+        g = per_gateway[i]
+        action_total = max(float(acts_count[i].sum()), 1.0)
+        gateway_metrics.append({
+            "gateway": name,
+            "individual_reward": float(ret),  # fully cooperative reward is shared identically by all gateways
+            "mitigation_rate": g["tp"] / (g["tp"] + g["fn"]) if g["tp"] + g["fn"] > 0 else float("nan"),
+            "false_positive_rate": g["fp"] / (g["fp"] + g["tn"]) if g["fp"] + g["tn"] > 0 else float("nan"),
+            "action_distribution": {n: float(acts_count[i, j] / action_total) for j, n in enumerate(ACTION_NAMES)},
+        })
     return {"return": ret, "length": steps, "collapsed": bool(terminated), "actions": acts_count,
-            "mitigation": agg["mal_blocked"] / agg["mal_offered"] if agg["mal_offered"] > 0 else float("nan"),
-            "false_positive_rate": agg["legit_blocked"] / agg["legit_offered"] if agg["legit_offered"] > 0 else float("nan"),
+            "gateway_metrics": gateway_metrics,
+            "mitigation": agg["mal_blocked"] / (agg["mal_blocked"] + (agg["mal_offered"] - agg["mal_blocked"])) if agg["mal_offered"] > 0 else float("nan"),
+            "false_positive_rate": agg["legit_blocked"] / (agg["legit_blocked"] + (agg["legit_offered"] - agg["legit_blocked"])) if agg["legit_offered"] > 0 else float("nan"),
             "latency_ms": agg["latency"] / steps, "loss": float(np.mean(losses)) if losses else None}
 
 
 def evaluate_joint(agent, env_factory: Callable[[], MultiGatewayEnv], seeds: Sequence[int]) -> Dict[str, float]:
     rs = [run_joint_episode(env_factory(), agent, s, learn=False) for s in seeds]
     g = lambda k: float(np.nanmean([r[k] for r in rs])) if not all(np.isnan([r[k] for r in rs])) else float("nan")  # noqa: E731
+    gateway_metrics = []
+    for i in range(len(rs[0]["gateway_metrics"])):
+        samples = [r["gateway_metrics"][i] for r in rs]
+        gateway_metrics.append({
+            "gateway": samples[0]["gateway"],
+            "individual_reward_mean": float(np.mean([x["individual_reward"] for x in samples])),
+            "mitigation_rate": float(np.nanmean([x["mitigation_rate"] for x in samples])),
+            "false_positive_rate": float(np.nanmean([x["false_positive_rate"] for x in samples])),
+            "action_distribution": {a: float(np.mean([x["action_distribution"][a] for x in samples]))
+                                    for a in samples[0]["action_distribution"]},
+        })
     return {"mean_episode_reward": g("return"), "mitigation_rate": g("mitigation"), "false_positive_rate": g("false_positive_rate"),
-            "mean_latency_ms": g("latency_ms"), "collapse_rate": float(np.mean([r["collapsed"] for r in rs])), "episodes": len(rs)}
+            "mean_latency_ms": g("latency_ms"), "collapse_rate": float(np.mean([r["collapsed"] for r in rs])),
+            "gateway_metrics": gateway_metrics, "episodes": len(rs)}
 
 
 def train_joint(agent: CoopAgent, env: MultiGatewayEnv, episodes: int, seed: int = 0, callback: Optional[Callable] = None,
