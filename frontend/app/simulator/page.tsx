@@ -44,7 +44,28 @@ export default function Simulator() {
   const togglePause = () => { send({ cmd: paused ? "resume" : "pause" }); setPaused(!paused); };
 
   const last = steps[steps.length - 1];
-  const chart = steps.map((s) => ({ t: s.t, reward: s.reward, ret: s.return_so_far, cpu: s.state.cpu_util, queue: s.state.queue_util, mal_blocked: s.outcome.malicious_blocked, legit_blocked: s.outcome.legit_blocked }));
+  const actionNames = cfg.actions as string[];
+  const actionTotals: Record<string, number> = Object.fromEntries(actionNames.map((a) => [a, 0]));
+  const chart = steps.map((s) => {
+    actionTotals[s.action] = (actionTotals[s.action] ?? 0) + 1;
+    const totalActions = s.t + 1;
+    const o = s.outcome ?? {};
+    const offeredMal = Number(o.mal_offered ?? 0);
+    const offeredLegit = Number(o.legit_offered ?? 0);
+    const blockedMal = Number(o.mal_blocked ?? 0);
+    return {
+      t: s.t, reward: s.reward, ret: s.return_so_far,
+      reward_ma: steps.slice(Math.max(0, s.t - 9), s.t + 1).reduce((v, x) => v + Number(x.reward ?? 0), 0) / Math.min(s.t + 1, 10),
+      cpu: s.next_state?.cpu_util ?? s.state?.cpu_util,
+      queue: s.next_state?.queue_util ?? s.state?.queue_util,
+      malicious_offered: offeredMal, malicious_mitigated: blockedMal,
+      legitimate_offered: offeredLegit, legitimate_served: Number(o.legit_served ?? 0),
+      attack_intensity: offeredMal / Math.max(1, offeredMal + offeredLegit),
+      mitigation_response: blockedMal / Math.max(1, offeredMal),
+      latency_ms: s.latency_ms,
+      ...Object.fromEntries(actionNames.map((a) => [a, actionTotals[a] / totalActions]))
+    };
+  });
   return (
     <Page title="Traffic Simulator" subtitle="Pick a traffic pattern and attack intensity, preview the generated ground-truth timeline, then watch an agent mitigate it live. You can take over with a manual action at any time.">
       <ErrorBox error={err} />
@@ -72,10 +93,15 @@ export default function Simulator() {
           </Card>
           {steps.length > 0 && <>
             <div className="grid md:grid-cols-2 gap-4">
-              <Card title="Server load"><Lines data={chart} x="t" lines={[{ key: "cpu" }, { key: "queue" }]} height={180} domain={[0, 1]} /></Card>
-              <Card title="Cumulative return"><Lines data={chart} x="t" lines={[{ key: "ret", name: "return" }]} height={180} /></Card>
+              <Card title="1. Live reward and moving average"><Lines data={chart} x="t" yLabel="Reward units" lines={[{ key: "reward", name: "step reward" }, { key: "reward_ma", name: "10-step moving average" }]} height={190} /></Card>
+              <Card title="2. Malicious volume offered vs mitigated"><Lines data={chart} x="t" yLabel="Traffic volume / window" lines={[{ key: "malicious_offered", name: "offered" }, { key: "malicious_mitigated", name: "mitigated" }]} height={190} /></Card>
+              <Card title="3. Cumulative action distribution"><Lines data={chart} x="t" yLabel="Fraction of decisions" domain={[0, 1]} lines={actionNames.map((a: string) => ({ key: a, name: a, color: ACTION_COLORS[a] }))} height={190} /></Card>
+              <Card title="4. Shared backend resource utilization"><Lines data={chart} x="t" yLabel="Utilization (0–1)" domain={[0, 1]} lines={[{ key: "cpu", name: "CPU" }, { key: "queue", name: "queue" }]} height={190} /></Card>
+              <Card title="5. Legitimate vs malicious traffic"><Lines data={chart} x="t" yLabel="Traffic volume / window" lines={[{ key: "legitimate_offered", name: "legitimate offered" }, { key: "malicious_offered", name: "malicious offered" }, { key: "legitimate_served", name: "legitimate served" }]} height={190} /></Card>
+              <Card title="6. Multi-agent gateway rewards"><Note>This single-agent simulator does not emit per-gateway rewards. Use the <a className="underline" href="/multi-agent">Multi-Agent Lab</a> for QMIX/IQL team training and gateway-wise action traces. No gateway rewards are fabricated here.</Note></Card>
+              <Card title="7. Attack intensity vs mitigation response"><Lines data={chart} x="t" yLabel="Fraction (0–1)" domain={[0, 1]} lines={[{ key: "attack_intensity", name: "malicious share of offered volume" }, { key: "mitigation_response", name: "fraction of malicious volume mitigated" }]} height={190} /></Card>
+              <Card title="8. Environment decision latency"><Lines data={chart} x="t" yLabel="Environment latency (ms)" lines={[{ key: "latency_ms", name: "simulated action latency" }]} height={190} /><Note>Agent inference wall-clock latency is measured by evaluation runs; this event reports environment/action latency separately.</Note></Card>
             </div>
-            <Card title="Mitigation outcome per window (requests)"><Lines data={chart} x="t" lines={[{ key: "mal_blocked", name: "malicious blocked" }, { key: "legit_blocked", name: "legitimate blocked" }]} height={180} /></Card>
           </>}
         </div>
       </div>
