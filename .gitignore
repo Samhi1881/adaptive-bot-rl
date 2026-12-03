@@ -17,3 +17,6 @@ node_modules/
 .next/
 runs/
 wandb/
+data/raw
+data/processed
+*.log
