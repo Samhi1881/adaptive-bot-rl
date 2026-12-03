@@ -203,7 +203,7 @@ def adaptive_rows():
         return [{"Traffic Condition": "post-shift regime", "Static Policy Performance": None,
                  "Adaptive Policy Performance": None, "Improvement": None, "Recovery Time": None,
                  "Availability": "Files found but no seed-level runs were saved"}]
-    strategies = sorted({k for seed in seeds for k in seed.get("runs", {})})
+    strategies = sorted({k for seed in seeds for k in seed.get("runs", {}) if k != "static"})
     rows = []
     static_final = []
     for seed in seeds:
