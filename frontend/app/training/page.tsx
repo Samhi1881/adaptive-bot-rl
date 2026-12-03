@@ -7,6 +7,7 @@ import { Badge, Btn, Card, ErrorBox, Field, Lines, Note, NumberField, Page, Sele
 
 export default function Training() {
   const { cfg, error: cfgErr } = useConfig();
+  const [phase, setPhase] = useState("phase4");
   const [agent, setAgent] = useState("double_dqn_per");
   const [episodes, setEpisodes] = useState(100);
   const [seed, setSeed] = useState(0);
@@ -19,15 +20,28 @@ export default function Training() {
   const { events, status } = useRunStream(runId);
   if (!cfg) return <Page title="RL Training Lab"><ErrorBox error={cfgErr} /></Page>;
 
-  const trainingConfigs = cfg.training_configs ?? [];
+  const phase2Configs = [
+    { value: "q_learning", label: "Q-Learning", agent: "q_learning", reward: "security_fp", hyperparams: {} },
+    { value: "sarsa", label: "SARSA", agent: "sarsa", reward: "security_fp", hyperparams: {} },
+    { value: "dqn", label: "DQN", agent: "dqn", reward: "security_fp", hyperparams: {} },
+    { value: "double_dqn", label: "Double DQN", agent: "double_dqn", reward: "security_fp", hyperparams: {} },
+    { value: "double_dqn_per", label: "Double DQN + PER", agent: "double_dqn_per", reward: "security_fp", hyperparams: {} },
+    { value: "dueling_dqn", label: "Dueling DQN", agent: "dueling_dqn", reward: "security_fp", hyperparams: {} },
+  ];
+  const phase4Configs = cfg.training_configs ?? [];
+  const trainingConfigs = phase === "phase2" ? phase2Configs : phase4Configs;
   const eps = events.filter((e) => e.type === "episode");
   const last = eps[eps.length - 1];
   const hyper = () => {
     const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(hp)) { if (v === "") continue; out[k] = k === "exploration" ? v : Number(v); }
+    for (const [k, v] of Object.entries(hp)) {
+      if (v === "") continue;
+      if ((selectedConfig?.agent === "q_learning" || selectedConfig?.agent === "sarsa") && !["lr", "gamma", "exploration"].includes(k)) continue;
+      out[k] = k === "exploration" ? v : Number(v);
+    }
     return out;
   };
-  const selectedConfig = trainingConfigs.find((item: any) => item.value === agent) ?? trainingConfigs[2];
+  const selectedConfig = trainingConfigs.find((item: any) => item.value === agent) ?? trainingConfigs[0];
   const start = async () => {
     setErr(null);
     try {
@@ -49,8 +63,9 @@ export default function Training() {
     <Page title="RL Training Lab" subtitle="Configure and train an agent in a background worker; metrics stream live over a WebSocket.">
       <ErrorBox error={err} />
       <div className="grid lg:grid-cols-3 gap-4">
-        <Card title="Configuration" className="lg:col-span-1 space-y-3">
-          <Select label="Training configuration" value={agent} onChange={setAgent} options={trainingConfigs.map(({ value, label }: any) => ({ value, label }))} />
+        <Card title="Experiment setup" className="lg:col-span-1 space-y-3">
+          <Select label="Training phase" value={phase} onChange={(v) => { setPhase(v); setAgent(v === "phase2" ? "q_learning" : "double_dqn_per"); }} options={[{ value: "phase2", label: "Phase 2 · Single-Agent RL" }, { value: "phase4", label: "Phase 4 · Advanced Experiments" }]} />
+          <Select label="Algorithm / experiment" value={agent} onChange={setAgent} options={trainingConfigs.map(({ value, label }: any) => ({ value, label }))} />
           <div className="grid grid-cols-3 gap-3">
             <NumberField label="Episodes" value={episodes} min={1} max={5000} onChange={setEpisodes} />
             <NumberField label="Seed" value={seed} min={0} onChange={setSeed} />
@@ -62,7 +77,7 @@ export default function Training() {
             {hpField("batch_size", "Batch size", String(cfg.dqn_defaults.batch_size))}{hpField("per_alpha", "PER α", String(cfg.dqn_defaults.per_alpha))}
             <Field label="Exploration"><select value={hp.exploration ?? ""} onChange={(e) => setHp({ ...hp, exploration: e.target.value })}><option value="">default</option><option>epsilon_greedy</option><option>softmax</option></select></Field>
           </div>
-          <Note>Blank fields use the agent defaults. Tabular agents accept lr, γ and exploration only.</Note>
+          <Note>Blank fields use agent defaults. Q-Learning and SARSA use tabular updates; neural-network-only settings are ignored for these agents. Phase 4 entries apply their registered reward and exploration overrides.</Note>
           <div className="flex gap-2"><Btn onClick={start} disabled={running}>Start training</Btn><Btn kind="danger" onClick={stop} disabled={!running || !runId}>Stop</Btn></div>
         </Card>
         <div className="lg:col-span-2 space-y-4">
