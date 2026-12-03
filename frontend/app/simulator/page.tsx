@@ -62,7 +62,7 @@ export default function Simulator() {
       legitimate_offered: offeredLegit, legitimate_served: Number(o.legit_served ?? 0),
       attack_intensity: offeredMal / Math.max(1, offeredMal + offeredLegit),
       mitigation_response: blockedMal / Math.max(1, offeredMal),
-      latency_ms: s.latency_ms,
+      latency_ms: s.latency_ms, inference_ms: s.inference_ms,
       ...Object.fromEntries(actionNames.map((a) => [a, actionTotals[a] / totalActions]))
     };
   });
@@ -100,7 +100,7 @@ export default function Simulator() {
               <Card title="5. Legitimate vs malicious traffic"><Lines data={chart} x="t" yLabel="Traffic volume / window" lines={[{ key: "legitimate_offered", name: "legitimate offered" }, { key: "malicious_offered", name: "malicious offered" }, { key: "legitimate_served", name: "legitimate served" }]} height={190} /></Card>
               <Card title="6. Multi-agent gateway rewards"><Note>This single-agent simulator does not emit per-gateway rewards. Use the <a className="underline" href="/multi-agent">Multi-Agent Lab</a> for QMIX/IQL team training and gateway-wise action traces. No gateway rewards are fabricated here.</Note></Card>
               <Card title="7. Attack intensity vs mitigation response"><Lines data={chart} x="t" yLabel="Fraction (0–1)" domain={[0, 1]} lines={[{ key: "attack_intensity", name: "malicious share of offered volume" }, { key: "mitigation_response", name: "fraction of malicious volume mitigated" }]} height={190} /></Card>
-              <Card title="8. Environment decision latency"><Lines data={chart} x="t" yLabel="Environment latency (ms)" lines={[{ key: "latency_ms", name: "simulated action latency" }]} height={190} /><Note>Agent inference wall-clock latency is measured by evaluation runs; this event reports environment/action latency separately.</Note></Card>
+              <Card title="8. Agent inference latency"><Lines data={chart} x="t" yLabel="Inference time (ms / decision)" lines={[{ key: "inference_ms", name: "agent act() wall-clock time" }]} height={190} /><Note>Measured around the agent's action-selection call; the environment's simulated service latency is shown separately in evaluation reports.</Note></Card>
             </div>
           </>}
         </div>
