@@ -129,9 +129,9 @@ def write_summary(rows, out: Path):
                 "mean": float(np.nanmean([v[metric] for v in values
                                           if v.get(metric) is not None])),
                 "sd": (float(np.nanstd([v[metric] for v in values
-                                         if v.get(metric) is not None], ddof=1)
-                             if len([v for v in values if v.get(metric) is not None]) > 1
-                             else 0.0),
+                                         if v.get(metric) is not None], ddof=1))
+                       if len([v for v in values if v.get(metric) is not None]) > 1
+                       else 0.0),
                 "n": len([v for v in values if v.get(metric) is not None]),
             }
             for metric in METRICS
@@ -143,6 +143,8 @@ def write_summary(rows, out: Path):
 
 def main():
     args = parse_args()
+    if args.seed != 42:
+        raise SystemExit("--seed must be 42 to match the existing Double DQN + PER checkpoint")
     if args.episodes < 200:
         raise SystemExit("--episodes must be at least 200 to match the completed PER pilot")
     if args.episode_length != 32:
