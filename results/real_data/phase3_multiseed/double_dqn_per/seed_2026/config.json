@@ -1,0 +1,31 @@
+{
+  "algorithm": "double_dqn_per",
+  "training_seed": 2026,
+  "episodes": 200,
+  "episode_length": 32,
+  "training_split": "train",
+  "validation_split": "val",
+  "mode": "mixed",
+  "reward": "security_fp",
+  "validation_evaluation_seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009
+  ],
+  "hyperparameters": {
+    "batch_size": 64,
+    "buffer_capacity": 10000,
+    "learning_starts": 256,
+    "target_update_every": 250,
+    "explore_decay_steps": 5120
+  },
+  "fresh_initialization": true,
+  "test_split_used": false
+}

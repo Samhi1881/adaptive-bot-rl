@@ -1,0 +1,44 @@
+{
+  "phase": 3,
+  "purpose": "multi-seed robustness evaluation",
+  "dataset": "processed IoT-SFC v8 windows",
+  "training_split": "train",
+  "validation_split": "val",
+  "test_split_used": false,
+  "dataset_mode": "mixed",
+  "reward": "security_fp",
+  "episodes_per_run": 200,
+  "episode_length": 32,
+  "training_seeds": [
+    42,
+    123,
+    2026,
+    3407,
+    5678
+  ],
+  "validation_evaluation_seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009
+  ],
+  "algorithms": [
+    "q_learning",
+    "sarsa",
+    "dqn",
+    "double_dqn",
+    "dueling_dqn",
+    "double_dqn_per"
+  ],
+  "initialization": "fresh_random_initialization_for_every_algorithm_and_seed",
+  "checkpoint_selection": "best validation mean episode reward during training",
+  "evaluation": "greedy policy on the same fixed validation seeds for every run",
+  "hyperparameters": "matched to Phase 2 phase2_real_comparison.py",
+  "caveat": "Validation-only robustness study; do not describe as held-out test performance."
+}

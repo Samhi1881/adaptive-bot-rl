@@ -1,0 +1,4023 @@
+[
+  {
+    "episode": 1,
+    "reward": -1.428849074686804,
+    "reward_ma": -1.428849074686804,
+    "length": 32,
+    "terminated": false,
+    "loss": null,
+    "td_error": null,
+    "q_mean": null,
+    "exploration": 0.9940625,
+    "action_dist": {
+      "ALLOW": 0.28125,
+      "RATE_LIMIT": 0.25,
+      "BLOCK": 0.25,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 32,
+    "elapsed_s": 0.012396097183227539
+  },
+  {
+    "episode": 2,
+    "reward": -12.496905108037382,
+    "reward_ma": -6.962877091362093,
+    "length": 32,
+    "terminated": false,
+    "loss": null,
+    "td_error": null,
+    "q_mean": null,
+    "exploration": 0.988125,
+    "action_dist": {
+      "ALLOW": 0.125,
+      "RATE_LIMIT": 0.21875,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.28125,
+      "THROTTLE": 0.25
+    },
+    "env_steps": 64,
+    "elapsed_s": 0.0223848819732666
+  },
+  {
+    "episode": 3,
+    "reward": -8.72925136929001,
+    "reward_ma": -7.551668517338065,
+    "length": 32,
+    "terminated": false,
+    "loss": null,
+    "td_error": null,
+    "q_mean": null,
+    "exploration": 0.9821875,
+    "action_dist": {
+      "ALLOW": 0.25,
+      "RATE_LIMIT": 0.125,
+      "BLOCK": 0.21875,
+      "CHALLENGE": 0.1875,
+      "THROTTLE": 0.21875
+    },
+    "env_steps": 96,
+    "elapsed_s": 0.031976938247680664
+  },
+  {
+    "episode": 4,
+    "reward": -14.981359231541834,
+    "reward_ma": -9.409091195889008,
+    "length": 32,
+    "terminated": false,
+    "loss": null,
+    "td_error": null,
+    "q_mean": null,
+    "exploration": 0.97625,
+    "action_dist": {
+      "ALLOW": 0.21875,
+      "RATE_LIMIT": 0.21875,
+      "BLOCK": 0.15625,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.28125
+    },
+    "env_steps": 128,
+    "elapsed_s": 0.04151344299316406
+  },
+  {
+    "episode": 5,
+    "reward": -4.378461235884638,
+    "reward_ma": -8.402965203888133,
+    "length": 32,
+    "terminated": false,
+    "loss": null,
+    "td_error": null,
+    "q_mean": null,
+    "exploration": 0.9703125,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.15625,
+      "BLOCK": 0.21875,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.21875
+    },
+    "env_steps": 160,
+    "elapsed_s": 0.05191397666931152
+  },
+  {
+    "episode": 6,
+    "reward": -5.874173448083708,
+    "reward_ma": -7.981499911254063,
+    "length": 32,
+    "terminated": false,
+    "loss": null,
+    "td_error": null,
+    "q_mean": null,
+    "exploration": 0.964375,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.1875,
+      "BLOCK": 0.21875,
+      "CHALLENGE": 0.3125,
+      "THROTTLE": 0.09375
+    },
+    "env_steps": 192,
+    "elapsed_s": 0.0682675838470459
+  },
+  {
+    "episode": 7,
+    "reward": -6.858259889779997,
+    "reward_ma": -7.821037051043482,
+    "length": 32,
+    "terminated": false,
+    "loss": null,
+    "td_error": null,
+    "q_mean": null,
+    "exploration": 0.9584375,
+    "action_dist": {
+      "ALLOW": 0.15625,
+      "RATE_LIMIT": 0.15625,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.28125,
+      "THROTTLE": 0.28125
+    },
+    "env_steps": 224,
+    "elapsed_s": 0.08533835411071777
+  },
+  {
+    "episode": 8,
+    "reward": -1.9418636084791607,
+    "reward_ma": -7.086140370722941,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06459426879882812,
+    "td_error": 0.25512874126434326,
+    "q_mean": 0.01804433763027191,
+    "exploration": 0.9525,
+    "action_dist": {
+      "ALLOW": 0.125,
+      "RATE_LIMIT": 0.21875,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.4375,
+      "THROTTLE": 0.09375
+    },
+    "env_steps": 256,
+    "elapsed_s": 0.09862208366394043
+  },
+  {
+    "episode": 9,
+    "reward": -7.007213280687376,
+    "reward_ma": -7.077370694052322,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.028572272072779015,
+    "td_error": 0.29399152752012014,
+    "q_mean": -0.18074634469917328,
+    "exploration": 0.9465625,
+    "action_dist": {
+      "ALLOW": 0.15625,
+      "RATE_LIMIT": 0.3125,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.25
+    },
+    "env_steps": 288,
+    "elapsed_s": 0.18324923515319824
+  },
+  {
+    "episode": 10,
+    "reward": -15.272073650157042,
+    "reward_ma": -7.8968409896627945,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.01139407001028303,
+    "td_error": 0.18846330977976322,
+    "q_mean": -0.2395601230673492,
+    "exploration": 0.940625,
+    "action_dist": {
+      "ALLOW": 0.21875,
+      "RATE_LIMIT": 0.21875,
+      "BLOCK": 0.25,
+      "CHALLENGE": 0.1875,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 320,
+    "elapsed_s": 0.2609429359436035,
+    "val_reward": 5.409036042368093,
+    "new_best": true
+  },
+  {
+    "episode": 11,
+    "reward": -7.222354048910538,
+    "reward_ma": -7.835523995048953,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.009329012100351974,
+    "td_error": 0.16927747568115592,
+    "q_mean": -0.2375773899257183,
+    "exploration": 0.9346875,
+    "action_dist": {
+      "ALLOW": 0.3125,
+      "RATE_LIMIT": 0.21875,
+      "BLOCK": 0.25,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 352,
+    "elapsed_s": 0.47017478942871094
+  },
+  {
+    "episode": 12,
+    "reward": -6.621448372258689,
+    "reward_ma": -7.734351026483097,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.006742781915818341,
+    "td_error": 0.14452319545671344,
+    "q_mean": -0.2332145501859486,
+    "exploration": 0.92875,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.25,
+      "BLOCK": 0.3125,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.09375
+    },
+    "env_steps": 384,
+    "elapsed_s": 0.5529348850250244
+  },
+  {
+    "episode": 13,
+    "reward": -14.061800566688364,
+    "reward_ma": -8.221077914191195,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.004829588862776291,
+    "td_error": 0.12388836569152772,
+    "q_mean": -0.2512662229128182,
+    "exploration": 0.9228125,
+    "action_dist": {
+      "ALLOW": 0.125,
+      "RATE_LIMIT": 0.1875,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.3125,
+      "THROTTLE": 0.1875
+    },
+    "env_steps": 416,
+    "elapsed_s": 0.6408114433288574
+  },
+  {
+    "episode": 14,
+    "reward": -8.23412071394686,
+    "reward_ma": -8.222009542745171,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.0037628060454153456,
+    "td_error": 0.11032320349477232,
+    "q_mean": -0.24715832248330116,
+    "exploration": 0.916875,
+    "action_dist": {
+      "ALLOW": 0.21875,
+      "RATE_LIMIT": 0.21875,
+      "BLOCK": 0.15625,
+      "CHALLENGE": 0.28125,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 448,
+    "elapsed_s": 0.7290339469909668
+  },
+  {
+    "episode": 15,
+    "reward": -7.567028605130505,
+    "reward_ma": -8.178344146904193,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.00408523063379107,
+    "td_error": 0.10940687381662428,
+    "q_mean": -0.25239884248003364,
+    "exploration": 0.9109375,
+    "action_dist": {
+      "ALLOW": 0.28125,
+      "RATE_LIMIT": 0.21875,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.25,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 480,
+    "elapsed_s": 0.8472049236297607
+  },
+  {
+    "episode": 16,
+    "reward": -4.6444581529395546,
+    "reward_ma": -7.957476272281403,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.009969744605768938,
+    "td_error": 0.17032909044064581,
+    "q_mean": -0.2009429708123207,
+    "exploration": 0.905,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.1875,
+      "BLOCK": 0.21875,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.1875
+    },
+    "env_steps": 512,
+    "elapsed_s": 0.9324045181274414
+  },
+  {
+    "episode": 17,
+    "reward": -0.4926601346699917,
+    "reward_ma": -7.518369440657203,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.016035712222219445,
+    "td_error": 0.2526579489931464,
+    "q_mean": -0.09980988327879459,
+    "exploration": 0.8990625,
+    "action_dist": {
+      "ALLOW": 0.09375,
+      "RATE_LIMIT": 0.25,
+      "BLOCK": 0.21875,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.28125
+    },
+    "env_steps": 544,
+    "elapsed_s": 1.0161962509155273
+  },
+  {
+    "episode": 18,
+    "reward": -4.447542758123876,
+    "reward_ma": -7.34776795829424,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.013553807162679732,
+    "td_error": 0.23080816166475415,
+    "q_mean": -0.0921519388211891,
+    "exploration": 0.893125,
+    "action_dist": {
+      "ALLOW": 0.25,
+      "RATE_LIMIT": 0.34375,
+      "BLOCK": 0.15625,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.03125
+    },
+    "env_steps": 576,
+    "elapsed_s": 1.1009266376495361
+  },
+  {
+    "episode": 19,
+    "reward": -4.235063846166375,
+    "reward_ma": -7.183941426076984,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.012204299469885882,
+    "td_error": 0.21506227366626263,
+    "q_mean": -0.10409227316267788,
+    "exploration": 0.8871875,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.3125,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.21875
+    },
+    "env_steps": 608,
+    "elapsed_s": 1.2426629066467285
+  },
+  {
+    "episode": 20,
+    "reward": -14.111985460437753,
+    "reward_ma": -7.530343627795022,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.011409300248487853,
+    "td_error": 0.19940514164045453,
+    "q_mean": -0.10078121349215508,
+    "exploration": 0.88125,
+    "action_dist": {
+      "ALLOW": 0.25,
+      "RATE_LIMIT": 0.15625,
+      "BLOCK": 0.25,
+      "CHALLENGE": 0.28125,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 640,
+    "elapsed_s": 1.4043269157409668,
+    "val_reward": 4.595814316903097
+  },
+  {
+    "episode": 21,
+    "reward": 2.7452081835595026,
+    "reward_ma": -7.041031636778141,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.012244744881172664,
+    "td_error": 0.20471008401364088,
+    "q_mean": -0.09353992238175124,
+    "exploration": 0.8753125,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.1875,
+      "BLOCK": 0.25,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.21875
+    },
+    "env_steps": 672,
+    "elapsed_s": 1.6682562828063965
+  },
+  {
+    "episode": 22,
+    "reward": -8.474994610291736,
+    "reward_ma": -7.10621177193785,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.012029530349536799,
+    "td_error": 0.2088398621417582,
+    "q_mean": -0.09406499611213803,
+    "exploration": 0.869375,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.15625,
+      "BLOCK": 0.25,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.25
+    },
+    "env_steps": 704,
+    "elapsed_s": 1.7786076068878174
+  },
+  {
+    "episode": 23,
+    "reward": -3.7008391172151294,
+    "reward_ma": -6.958152091297731,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.011875669995788485,
+    "td_error": 0.20508058369159698,
+    "q_mean": -0.10398811975028366,
+    "exploration": 0.8634375000000001,
+    "action_dist": {
+      "ALLOW": 0.21875,
+      "RATE_LIMIT": 0.15625,
+      "BLOCK": 0.28125,
+      "CHALLENGE": 0.25,
+      "THROTTLE": 0.09375
+    },
+    "env_steps": 736,
+    "elapsed_s": 1.8824801445007324
+  },
+  {
+    "episode": 24,
+    "reward": -12.512732967333973,
+    "reward_ma": -7.189592961132575,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.021657817531377077,
+    "td_error": 0.26064904127269983,
+    "q_mean": -0.00978569062135648,
+    "exploration": 0.8575,
+    "action_dist": {
+      "ALLOW": 0.28125,
+      "RATE_LIMIT": 0.25,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.1875
+    },
+    "env_steps": 768,
+    "elapsed_s": 1.9623825550079346
+  },
+  {
+    "episode": 25,
+    "reward": -9.986131294633484,
+    "reward_ma": -7.301454494472611,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.02138494657992851,
+    "td_error": 0.2889017015695572,
+    "q_mean": 0.0548713723947003,
+    "exploration": 0.8515625,
+    "action_dist": {
+      "ALLOW": 0.3125,
+      "RATE_LIMIT": 0.09375,
+      "BLOCK": 0.28125,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.1875
+    },
+    "env_steps": 800,
+    "elapsed_s": 2.045718193054199
+  },
+  {
+    "episode": 26,
+    "reward": -5.979903010853919,
+    "reward_ma": -7.250625591256507,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.01990348675462883,
+    "td_error": 0.2843135744333267,
+    "q_mean": 0.029860463575460017,
+    "exploration": 0.8456250000000001,
+    "action_dist": {
+      "ALLOW": 0.25,
+      "RATE_LIMIT": 0.21875,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.1875
+    },
+    "env_steps": 832,
+    "elapsed_s": 2.129941940307617
+  },
+  {
+    "episode": 27,
+    "reward": -6.0656142774281125,
+    "reward_ma": -7.206736283336937,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.02034850200288929,
+    "td_error": 0.2651584385894239,
+    "q_mean": 0.03268221903601898,
+    "exploration": 0.8396875,
+    "action_dist": {
+      "ALLOW": 0.125,
+      "RATE_LIMIT": 0.09375,
+      "BLOCK": 0.28125,
+      "CHALLENGE": 0.25,
+      "THROTTLE": 0.25
+    },
+    "env_steps": 864,
+    "elapsed_s": 2.2147376537323
+  },
+  {
+    "episode": 28,
+    "reward": -6.052651605028618,
+    "reward_ma": -7.165518973397354,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.022054241941077635,
+    "td_error": 0.2752951942384243,
+    "q_mean": 0.025728685703143128,
+    "exploration": 0.83375,
+    "action_dist": {
+      "ALLOW": 0.28125,
+      "RATE_LIMIT": 0.28125,
+      "BLOCK": 0.09375,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.25
+    },
+    "env_steps": 896,
+    "elapsed_s": 2.298696994781494
+  },
+  {
+    "episode": 29,
+    "reward": -11.862846131463357,
+    "reward_ma": -7.327495771951354,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.018913923704531044,
+    "td_error": 0.25479908427223563,
+    "q_mean": -0.01215757636964554,
+    "exploration": 0.8278125000000001,
+    "action_dist": {
+      "ALLOW": 0.3125,
+      "RATE_LIMIT": 0.1875,
+      "BLOCK": 0.15625,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 928,
+    "elapsed_s": 2.3914639949798584
+  },
+  {
+    "episode": 30,
+    "reward": -6.804981129825134,
+    "reward_ma": -7.310078617213814,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.018423435714794323,
+    "td_error": 0.26492084050551057,
+    "q_mean": -0.01231131685199216,
+    "exploration": 0.821875,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.3125,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.1875
+    },
+    "env_steps": 960,
+    "elapsed_s": 2.489851474761963,
+    "val_reward": 3.327955523441512
+  },
+  {
+    "episode": 31,
+    "reward": -13.706261414927617,
+    "reward_ma": -7.51640709455942,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.017594491655472666,
+    "td_error": 0.24378877971321344,
+    "q_mean": -0.037846252274903236,
+    "exploration": 0.8159375,
+    "action_dist": {
+      "ALLOW": 0.40625,
+      "RATE_LIMIT": 0.25,
+      "BLOCK": 0.25,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.0
+    },
+    "env_steps": 992,
+    "elapsed_s": 2.7270307540893555
+  },
+  {
+    "episode": 32,
+    "reward": -6.788699833654501,
+    "reward_ma": -7.493666242656142,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.02512335029314272,
+    "td_error": 0.30174929555505514,
+    "q_mean": 0.0618234621360898,
+    "exploration": 0.81,
+    "action_dist": {
+      "ALLOW": 0.3125,
+      "RATE_LIMIT": 0.15625,
+      "BLOCK": 0.0625,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.25
+    },
+    "env_steps": 1024,
+    "elapsed_s": 2.8105931282043457
+  },
+  {
+    "episode": 33,
+    "reward": -5.119733251745355,
+    "reward_ma": -7.421728879295208,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.024972861720016226,
+    "td_error": 0.30728385876864195,
+    "q_mean": 0.13022075314074755,
+    "exploration": 0.8040625,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.3125,
+      "BLOCK": 0.25,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 1056,
+    "elapsed_s": 2.895362615585327
+  },
+  {
+    "episode": 34,
+    "reward": -8.809464063031118,
+    "reward_ma": -7.462544619993324,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.022690042795147747,
+    "td_error": 0.2967571350745857,
+    "q_mean": 0.12230441847350448,
+    "exploration": 0.798125,
+    "action_dist": {
+      "ALLOW": 0.375,
+      "RATE_LIMIT": 0.15625,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.1875
+    },
+    "env_steps": 1088,
+    "elapsed_s": 2.9780874252319336
+  },
+  {
+    "episode": 35,
+    "reward": -4.4698809514329225,
+    "reward_ma": -7.377039943748741,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.021628054819302633,
+    "td_error": 0.28608912229537964,
+    "q_mean": 0.12857858662027866,
+    "exploration": 0.7921875,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.1875,
+      "BLOCK": 0.09375,
+      "CHALLENGE": 0.28125,
+      "THROTTLE": 0.25
+    },
+    "env_steps": 1120,
+    "elapsed_s": 3.0579729080200195
+  },
+  {
+    "episode": 36,
+    "reward": -9.775859668026888,
+    "reward_ma": -7.44367382497869,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.020857708906987682,
+    "td_error": 0.2840285454876721,
+    "q_mean": 0.10096613940550014,
+    "exploration": 0.78625,
+    "action_dist": {
+      "ALLOW": 0.46875,
+      "RATE_LIMIT": 0.0,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.1875,
+      "THROTTLE": 0.21875
+    },
+    "env_steps": 1152,
+    "elapsed_s": 3.1415743827819824
+  },
+  {
+    "episode": 37,
+    "reward": -12.684059198817145,
+    "reward_ma": -7.5853058621094585,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.0212301071442198,
+    "td_error": 0.28961380291730165,
+    "q_mean": 0.08392365991312545,
+    "exploration": 0.7803125,
+    "action_dist": {
+      "ALLOW": 0.34375,
+      "RATE_LIMIT": 0.25,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 1184,
+    "elapsed_s": 3.265377998352051
+  },
+  {
+    "episode": 38,
+    "reward": -4.660824659956327,
+    "reward_ma": -7.50834583047385,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.021470668260008097,
+    "td_error": 0.2795057366602123,
+    "q_mean": 0.08376650876016356,
+    "exploration": 0.774375,
+    "action_dist": {
+      "ALLOW": 0.21875,
+      "RATE_LIMIT": 0.28125,
+      "BLOCK": 0.15625,
+      "CHALLENGE": 0.1875,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 1216,
+    "elapsed_s": 3.3536789417266846
+  },
+  {
+    "episode": 39,
+    "reward": -6.987358762303691,
+    "reward_ma": -7.494987187700256,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.02080680339713581,
+    "td_error": 0.27753964019939303,
+    "q_mean": 0.07609056096407585,
+    "exploration": 0.7684375,
+    "action_dist": {
+      "ALLOW": 0.28125,
+      "RATE_LIMIT": 0.1875,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.25
+    },
+    "env_steps": 1248,
+    "elapsed_s": 3.4547014236450195
+  },
+  {
+    "episode": 40,
+    "reward": -1.5957540708658549,
+    "reward_ma": -7.347506359779397,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.0344041736680083,
+    "td_error": 0.3506249338388443,
+    "q_mean": 0.2898745001293719,
+    "exploration": 0.7625,
+    "action_dist": {
+      "ALLOW": 0.21875,
+      "RATE_LIMIT": 0.21875,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.21875
+    },
+    "env_steps": 1280,
+    "elapsed_s": 3.5582001209259033,
+    "val_reward": 2.734359684175365
+  },
+  {
+    "episode": 41,
+    "reward": -7.00530816037009,
+    "reward_ma": -7.3391600622328275,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.029028982418822125,
+    "td_error": 0.3328558849170804,
+    "q_mean": 0.3143227712716907,
+    "exploration": 0.7565625,
+    "action_dist": {
+      "ALLOW": 0.09375,
+      "RATE_LIMIT": 0.25,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.25,
+      "THROTTLE": 0.21875
+    },
+    "env_steps": 1312,
+    "elapsed_s": 3.8913397789001465
+  },
+  {
+    "episode": 42,
+    "reward": -15.830863740448667,
+    "reward_ma": -7.541343483142728,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.027853728068294004,
+    "td_error": 0.3299462469294667,
+    "q_mean": 0.28535966109484434,
+    "exploration": 0.750625,
+    "action_dist": {
+      "ALLOW": 0.15625,
+      "RATE_LIMIT": 0.34375,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 1344,
+    "elapsed_s": 3.995591163635254
+  },
+  {
+    "episode": 43,
+    "reward": -3.157179856303792,
+    "reward_ma": -7.439386189495311,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.03072436639922671,
+    "td_error": 0.3440116075798869,
+    "q_mean": 0.3052093032747507,
+    "exploration": 0.7446875,
+    "action_dist": {
+      "ALLOW": 0.21875,
+      "RATE_LIMIT": 0.125,
+      "BLOCK": 0.15625,
+      "CHALLENGE": 0.3125,
+      "THROTTLE": 0.1875
+    },
+    "env_steps": 1376,
+    "elapsed_s": 4.077186584472656
+  },
+  {
+    "episode": 44,
+    "reward": -12.387556131928418,
+    "reward_ma": -7.551844597277881,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.02950661414070055,
+    "td_error": 0.33585516829043627,
+    "q_mean": 0.2889269329607487,
+    "exploration": 0.73875,
+    "action_dist": {
+      "ALLOW": 0.3125,
+      "RATE_LIMIT": 0.0625,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.1875,
+      "THROTTLE": 0.3125
+    },
+    "env_steps": 1408,
+    "elapsed_s": 4.162628173828125
+  },
+  {
+    "episode": 45,
+    "reward": -3.2042117606659657,
+    "reward_ma": -7.455230534242061,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.03134595981100574,
+    "td_error": 0.33614514861255884,
+    "q_mean": 0.274314402602613,
+    "exploration": 0.7328125000000001,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.28125,
+      "BLOCK": 0.21875,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.25
+    },
+    "env_steps": 1440,
+    "elapsed_s": 4.244658946990967
+  },
+  {
+    "episode": 46,
+    "reward": -8.118714946945557,
+    "reward_ma": -7.469654108431267,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.027455392148112878,
+    "td_error": 0.3322272151708603,
+    "q_mean": 0.2781240774784237,
+    "exploration": 0.726875,
+    "action_dist": {
+      "ALLOW": 0.25,
+      "RATE_LIMIT": 0.28125,
+      "BLOCK": 0.21875,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 1472,
+    "elapsed_s": 4.328809976577759
+  },
+  {
+    "episode": 47,
+    "reward": -6.691825594199893,
+    "reward_ma": -7.45310456557528,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.02795575195341371,
+    "td_error": 0.318706002086401,
+    "q_mean": 0.24803347047418356,
+    "exploration": 0.7209375,
+    "action_dist": {
+      "ALLOW": 0.34375,
+      "RATE_LIMIT": 0.34375,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 1504,
+    "elapsed_s": 4.422598123550415
+  },
+  {
+    "episode": 48,
+    "reward": -4.723034313880916,
+    "reward_ma": -7.3962281019983145,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.03443707156111486,
+    "td_error": 0.37166188191622496,
+    "q_mean": 0.4403322795405984,
+    "exploration": 0.7150000000000001,
+    "action_dist": {
+      "ALLOW": 0.34375,
+      "RATE_LIMIT": 0.15625,
+      "BLOCK": 0.15625,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.1875
+    },
+    "env_steps": 1536,
+    "elapsed_s": 4.507113933563232
+  },
+  {
+    "episode": 49,
+    "reward": -4.319046690417064,
+    "reward_ma": -7.333428481353799,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.03649274740018882,
+    "td_error": 0.3705323077738285,
+    "q_mean": 0.49086186569184065,
+    "exploration": 0.7090624999999999,
+    "action_dist": {
+      "ALLOW": 0.375,
+      "RATE_LIMIT": 0.25,
+      "BLOCK": 0.21875,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.09375
+    },
+    "env_steps": 1568,
+    "elapsed_s": 4.591042995452881
+  },
+  {
+    "episode": 50,
+    "reward": -4.400517716089104,
+    "reward_ma": -7.274770266048505,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.03617157370899804,
+    "td_error": 0.37498733401298523,
+    "q_mean": 0.44483549054712057,
+    "exploration": 0.703125,
+    "action_dist": {
+      "ALLOW": 0.09375,
+      "RATE_LIMIT": 0.28125,
+      "BLOCK": 0.34375,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 1600,
+    "elapsed_s": 4.6753551959991455,
+    "val_reward": 2.0937002797065185
+  },
+  {
+    "episode": 51,
+    "reward": -10.953183753856356,
+    "reward_ma": -7.465256959631898,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.03782700336887501,
+    "td_error": 0.3935612002387643,
+    "q_mean": 0.4666002569720149,
+    "exploration": 0.6971875000000001,
+    "action_dist": {
+      "ALLOW": 0.25,
+      "RATE_LIMIT": 0.125,
+      "BLOCK": 0.09375,
+      "CHALLENGE": 0.3125,
+      "THROTTLE": 0.21875
+    },
+    "env_steps": 1632,
+    "elapsed_s": 5.009439945220947
+  },
+  {
+    "episode": 52,
+    "reward": -12.719666104466546,
+    "reward_ma": -7.4697121795604815,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.03379640536149964,
+    "td_error": 0.35871416609734297,
+    "q_mean": 0.4370807744562626,
+    "exploration": 0.69125,
+    "action_dist": {
+      "ALLOW": 0.3125,
+      "RATE_LIMIT": 0.0625,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.21875
+    },
+    "env_steps": 1664,
+    "elapsed_s": 5.093498229980469
+  },
+  {
+    "episode": 53,
+    "reward": -8.231302304855905,
+    "reward_ma": -7.459753198271797,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.03394701465731487,
+    "td_error": 0.35570348519831896,
+    "q_mean": 0.4305848930962384,
+    "exploration": 0.6853125,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.125,
+      "BLOCK": 0.15625,
+      "CHALLENGE": 0.46875,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 1696,
+    "elapsed_s": 5.178241014480591
+  },
+  {
+    "episode": 54,
+    "reward": -4.902446025969894,
+    "reward_ma": -7.258174934160358,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.037761210405733436,
+    "td_error": 0.3797989906743169,
+    "q_mean": 0.4101364011876285,
+    "exploration": 0.6793750000000001,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.09375,
+      "BLOCK": 0.3125,
+      "CHALLENGE": 0.3125,
+      "THROTTLE": 0.09375
+    },
+    "env_steps": 1728,
+    "elapsed_s": 5.2572314739227295
+  },
+  {
+    "episode": 55,
+    "reward": -1.2795353979308295,
+    "reward_ma": -7.196196417401283,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.03436307929223403,
+    "td_error": 0.3816585009917617,
+    "q_mean": 0.49860331136733294,
+    "exploration": 0.6734375,
+    "action_dist": {
+      "ALLOW": 0.28125,
+      "RATE_LIMIT": 0.34375,
+      "BLOCK": 0.21875,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.09375
+    },
+    "env_steps": 1760,
+    "elapsed_s": 5.342235326766968
+  },
+  {
+    "episode": 56,
+    "reward": -2.6794953025941814,
+    "reward_ma": -7.132302854491493,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.037558711803285405,
+    "td_error": 0.39780445396900177,
+    "q_mean": 0.5917204776778817,
+    "exploration": 0.6675,
+    "action_dist": {
+      "ALLOW": 0.375,
+      "RATE_LIMIT": 0.15625,
+      "BLOCK": 0.21875,
+      "CHALLENGE": 0.1875,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 1792,
+    "elapsed_s": 5.440660238265991
+  },
+  {
+    "episode": 57,
+    "reward": -11.936784050722498,
+    "reward_ma": -7.233873337710342,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.04442369437310845,
+    "td_error": 0.4299314897507429,
+    "q_mean": 0.6412768550217152,
+    "exploration": 0.6615625,
+    "action_dist": {
+      "ALLOW": 0.28125,
+      "RATE_LIMIT": 0.09375,
+      "BLOCK": 0.09375,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.3125
+    },
+    "env_steps": 1824,
+    "elapsed_s": 5.525046110153198
+  },
+  {
+    "episode": 58,
+    "reward": -2.332664980027677,
+    "reward_ma": -7.241689365141314,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.0402609896264039,
+    "td_error": 0.4164970191195607,
+    "q_mean": 0.6203687284141779,
+    "exploration": 0.655625,
+    "action_dist": {
+      "ALLOW": 0.34375,
+      "RATE_LIMIT": 0.125,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.1875
+    },
+    "env_steps": 1856,
+    "elapsed_s": 5.630910634994507
+  },
+  {
+    "episode": 59,
+    "reward": -4.95085568672159,
+    "reward_ma": -7.200562213261998,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.0418462953530252,
+    "td_error": 0.418313710950315,
+    "q_mean": 0.5915607055649161,
+    "exploration": 0.6496875,
+    "action_dist": {
+      "ALLOW": 0.3125,
+      "RATE_LIMIT": 0.34375,
+      "BLOCK": 0.0625,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.1875
+    },
+    "env_steps": 1888,
+    "elapsed_s": 5.7163591384887695
+  },
+  {
+    "episode": 60,
+    "reward": -2.983686582214444,
+    "reward_ma": -6.954794471903146,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.037632662104442716,
+    "td_error": 0.39568362198770046,
+    "q_mean": 0.602637829259038,
+    "exploration": 0.64375,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.1875,
+      "BLOCK": 0.28125,
+      "CHALLENGE": 0.1875,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 1920,
+    "elapsed_s": 5.8194074630737305,
+    "val_reward": 2.738861150696387
+  },
+  {
+    "episode": 61,
+    "reward": -1.079894788899134,
+    "reward_ma": -6.831945286702917,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.038843877671752125,
+    "td_error": 0.3863865723833442,
+    "q_mean": 0.5917147202417254,
+    "exploration": 0.6378125000000001,
+    "action_dist": {
+      "ALLOW": 0.28125,
+      "RATE_LIMIT": 0.21875,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 1952,
+    "elapsed_s": 6.122822999954224
+  },
+  {
+    "episode": 62,
+    "reward": -6.702078784155035,
+    "reward_ma": -6.833557894940846,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.04279727645916864,
+    "td_error": 0.40894496347755194,
+    "q_mean": 0.5962180187925696,
+    "exploration": 0.631875,
+    "action_dist": {
+      "ALLOW": 0.4375,
+      "RATE_LIMIT": 0.15625,
+      "BLOCK": 0.09375,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.25
+    },
+    "env_steps": 1984,
+    "elapsed_s": 6.2094879150390625
+  },
+  {
+    "episode": 63,
+    "reward": -6.37150034323313,
+    "reward_ma": -6.67975189047174,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.040168988110963255,
+    "td_error": 0.402623537927866,
+    "q_mean": 0.6577387368306518,
+    "exploration": 0.6259375,
+    "action_dist": {
+      "ALLOW": 0.40625,
+      "RATE_LIMIT": 0.09375,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 2016,
+    "elapsed_s": 6.292798042297363
+  },
+  {
+    "episode": 64,
+    "reward": -1.7311832591562801,
+    "reward_ma": -6.549693141375928,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.04155941016506404,
+    "td_error": 0.41188563220202923,
+    "q_mean": 0.6867720987647772,
+    "exploration": 0.62,
+    "action_dist": {
+      "ALLOW": 0.21875,
+      "RATE_LIMIT": 0.15625,
+      "BLOCK": 0.28125,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.1875
+    },
+    "env_steps": 2048,
+    "elapsed_s": 6.375967025756836
+  },
+  {
+    "episode": 65,
+    "reward": -8.613870796681171,
+    "reward_ma": -6.570629985206941,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.04055396601324901,
+    "td_error": 0.41213124711066484,
+    "q_mean": 0.6480575501918793,
+    "exploration": 0.6140625,
+    "action_dist": {
+      "ALLOW": 0.15625,
+      "RATE_LIMIT": 0.28125,
+      "BLOCK": 0.25,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.1875
+    },
+    "env_steps": 2080,
+    "elapsed_s": 6.467254877090454
+  },
+  {
+    "episode": 66,
+    "reward": -13.148101490192861,
+    "reward_ma": -6.7407028519520065,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.040103841572999954,
+    "td_error": 0.40083746798336506,
+    "q_mean": 0.596644651144743,
+    "exploration": 0.608125,
+    "action_dist": {
+      "ALLOW": 0.28125,
+      "RATE_LIMIT": 0.1875,
+      "BLOCK": 0.25,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.1875
+    },
+    "env_steps": 2112,
+    "elapsed_s": 6.549432277679443
+  },
+  {
+    "episode": 67,
+    "reward": -9.787337721043471,
+    "reward_ma": -6.9265964036794765,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.0381607988383621,
+    "td_error": 0.38733557891100645,
+    "q_mean": 0.631154865026474,
+    "exploration": 0.6021875,
+    "action_dist": {
+      "ALLOW": 0.4375,
+      "RATE_LIMIT": 0.0625,
+      "BLOCK": 0.15625,
+      "CHALLENGE": 0.1875,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 2144,
+    "elapsed_s": 6.63400673866272
+  },
+  {
+    "episode": 68,
+    "reward": -3.4942285602644363,
+    "reward_ma": -6.9075301197222885,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.043450587429106236,
+    "td_error": 0.41292954701930285,
+    "q_mean": 0.6209116810932755,
+    "exploration": 0.59625,
+    "action_dist": {
+      "ALLOW": 0.15625,
+      "RATE_LIMIT": 0.375,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.1875
+    },
+    "env_steps": 2176,
+    "elapsed_s": 6.717914819717407
+  },
+  {
+    "episode": 69,
+    "reward": 2.8655988378307256,
+    "reward_ma": -6.765516866042346,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.04095395508920774,
+    "td_error": 0.42179888766258955,
+    "q_mean": 0.6535392859950662,
+    "exploration": 0.5903125,
+    "action_dist": {
+      "ALLOW": 0.34375,
+      "RATE_LIMIT": 0.21875,
+      "BLOCK": 0.21875,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 2208,
+    "elapsed_s": 6.801700830459595
+  },
+  {
+    "episode": 70,
+    "reward": -11.286252489250792,
+    "reward_ma": -6.709002206618607,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.042696979304309934,
+    "td_error": 0.4297486189752817,
+    "q_mean": 0.5929767424240708,
+    "exploration": 0.5843750000000001,
+    "action_dist": {
+      "ALLOW": 0.53125,
+      "RATE_LIMIT": 0.125,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.09375
+    },
+    "env_steps": 2240,
+    "elapsed_s": 6.8857948780059814,
+    "val_reward": 3.7139159714766246
+  },
+  {
+    "episode": 71,
+    "reward": -8.321803619355663,
+    "reward_ma": -6.930342442676911,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.049631601665169,
+    "td_error": 0.4691974837332964,
+    "q_mean": 0.8016282897442579,
+    "exploration": 0.5784375,
+    "action_dist": {
+      "ALLOW": 0.34375,
+      "RATE_LIMIT": 0.125,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.1875,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 2272,
+    "elapsed_s": 7.129390001296997
+  },
+  {
+    "episode": 72,
+    "reward": -4.876683076082845,
+    "reward_ma": -6.858376211992732,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.050906247342936695,
+    "td_error": 0.4786072317510843,
+    "q_mean": 0.9129641503095627,
+    "exploration": 0.5725,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.25,
+      "BLOCK": 0.21875,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.21875
+    },
+    "env_steps": 2304,
+    "elapsed_s": 7.213927984237671
+  },
+  {
+    "episode": 73,
+    "reward": -1.4799366843339306,
+    "reward_ma": -6.8139581633351085,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.049994604545645416,
+    "td_error": 0.48038648068904877,
+    "q_mean": 0.9468105956912041,
+    "exploration": 0.5665625000000001,
+    "action_dist": {
+      "ALLOW": 0.28125,
+      "RATE_LIMIT": 0.25,
+      "BLOCK": 0.15625,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.21875
+    },
+    "env_steps": 2336,
+    "elapsed_s": 7.296936273574829
+  },
+  {
+    "episode": 74,
+    "reward": -5.475170352894016,
+    "reward_ma": -6.673206911046309,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.051300238410476595,
+    "td_error": 0.46613856218755245,
+    "q_mean": 0.9498062580823898,
+    "exploration": 0.5606249999999999,
+    "action_dist": {
+      "ALLOW": 0.34375,
+      "RATE_LIMIT": 0.25,
+      "BLOCK": 0.0625,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.21875
+    },
+    "env_steps": 2368,
+    "elapsed_s": 7.3808372020721436
+  },
+  {
+    "episode": 75,
+    "reward": -7.932360876375095,
+    "reward_ma": -6.632131502681142,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.055272386700380594,
+    "td_error": 0.49183329194784164,
+    "q_mean": 0.8927720710635185,
+    "exploration": 0.5546875,
+    "action_dist": {
+      "ALLOW": 0.09375,
+      "RATE_LIMIT": 0.3125,
+      "BLOCK": 0.15625,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.21875
+    },
+    "env_steps": 2400,
+    "elapsed_s": 7.463182687759399
+  },
+  {
+    "episode": 76,
+    "reward": -9.598224231711947,
+    "reward_ma": -6.704497927098301,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.04429980355780572,
+    "td_error": 0.46565513871610165,
+    "q_mean": 0.8991581108421087,
+    "exploration": 0.5487500000000001,
+    "action_dist": {
+      "ALLOW": 0.40625,
+      "RATE_LIMIT": 0.03125,
+      "BLOCK": 0.15625,
+      "CHALLENGE": 0.3125,
+      "THROTTLE": 0.09375
+    },
+    "env_steps": 2432,
+    "elapsed_s": 7.554590463638306
+  },
+  {
+    "episode": 77,
+    "reward": -4.072925116643042,
+    "reward_ma": -6.6646441438826,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.044377974816598,
+    "td_error": 0.4645869806408882,
+    "q_mean": 0.8669617455452681,
+    "exploration": 0.5428125,
+    "action_dist": {
+      "ALLOW": 0.5,
+      "RATE_LIMIT": 0.125,
+      "BLOCK": 0.15625,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 2464,
+    "elapsed_s": 7.6393914222717285
+  },
+  {
+    "episode": 78,
+    "reward": -8.696118377604316,
+    "reward_ma": -6.717513479334115,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.04750285897171125,
+    "td_error": 0.44625786878168583,
+    "q_mean": 0.8985494803637266,
+    "exploration": 0.536875,
+    "action_dist": {
+      "ALLOW": 0.375,
+      "RATE_LIMIT": 0.15625,
+      "BLOCK": 0.0625,
+      "CHALLENGE": 0.28125,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 2496,
+    "elapsed_s": 7.7241973876953125
+  },
+  {
+    "episode": 79,
+    "reward": -1.719900389318056,
+    "reward_ma": -6.514654564491209,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.044323900365270674,
+    "td_error": 0.4576401151716709,
+    "q_mean": 0.9947387892752886,
+    "exploration": 0.5309375000000001,
+    "action_dist": {
+      "ALLOW": 0.125,
+      "RATE_LIMIT": 0.28125,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.1875,
+      "THROTTLE": 0.21875
+    },
+    "env_steps": 2528,
+    "elapsed_s": 7.8150718212127686
+  },
+  {
+    "episode": 80,
+    "reward": -3.029274088724677,
+    "reward_ma": -6.439140423669199,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.048241040349239483,
+    "td_error": 0.45998670160770416,
+    "q_mean": 0.9651773851364851,
+    "exploration": 0.525,
+    "action_dist": {
+      "ALLOW": 0.21875,
+      "RATE_LIMIT": 0.3125,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 2560,
+    "elapsed_s": 7.900033235549927,
+    "val_reward": 1.9317644839991193
+  },
+  {
+    "episode": 81,
+    "reward": -5.892358914821243,
+    "reward_ma": -6.28286237366707,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05161211098311469,
+    "td_error": 0.47432806994765997,
+    "q_mean": 0.987287862226367,
+    "exploration": 0.5190625,
+    "action_dist": {
+      "ALLOW": 0.25,
+      "RATE_LIMIT": 0.25,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.21875
+    },
+    "env_steps": 2592,
+    "elapsed_s": 8.213374137878418
+  },
+  {
+    "episode": 82,
+    "reward": -5.997475697007569,
+    "reward_ma": -6.267037890934133,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.048728956666309386,
+    "td_error": 0.4657097067683935,
+    "q_mean": 1.013232622295618,
+    "exploration": 0.513125,
+    "action_dist": {
+      "ALLOW": 0.3125,
+      "RATE_LIMIT": 0.34375,
+      "BLOCK": 0.09375,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.1875
+    },
+    "env_steps": 2624,
+    "elapsed_s": 8.300094366073608
+  },
+  {
+    "episode": 83,
+    "reward": -6.168476941217131,
+    "reward_ma": -6.288012764723569,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05060728164971806,
+    "td_error": 0.4710351750254631,
+    "q_mean": 1.02721325494349,
+    "exploration": 0.5071874999999999,
+    "action_dist": {
+      "ALLOW": 0.4375,
+      "RATE_LIMIT": 0.15625,
+      "BLOCK": 0.09375,
+      "CHALLENGE": 0.1875,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 2656,
+    "elapsed_s": 8.388532638549805
+  },
+  {
+    "episode": 84,
+    "reward": -5.8619369171861635,
+    "reward_ma": -6.22906222180667,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.047295690688770264,
+    "td_error": 0.4679226027801633,
+    "q_mean": 1.0024394653737545,
+    "exploration": 0.50125,
+    "action_dist": {
+      "ALLOW": 0.21875,
+      "RATE_LIMIT": 0.40625,
+      "BLOCK": 0.15625,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.09375
+    },
+    "env_steps": 2688,
+    "elapsed_s": 8.475272417068481
+  },
+  {
+    "episode": 85,
+    "reward": 0.4329549644291034,
+    "reward_ma": -6.131005503489429,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05765734805027023,
+    "td_error": 0.5011121621355414,
+    "q_mean": 1.022006094455719,
+    "exploration": 0.49531250000000004,
+    "action_dist": {
+      "ALLOW": 0.25,
+      "RATE_LIMIT": 0.3125,
+      "BLOCK": 0.21875,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 2720,
+    "elapsed_s": 8.567593336105347
+  },
+  {
+    "episode": 86,
+    "reward": -5.442952378739968,
+    "reward_ma": -6.044347357703691,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.061187250015791506,
+    "td_error": 0.529372913762927,
+    "q_mean": 1.029211012646556,
+    "exploration": 0.489375,
+    "action_dist": {
+      "ALLOW": 0.21875,
+      "RATE_LIMIT": 0.15625,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.28125
+    },
+    "env_steps": 2752,
+    "elapsed_s": 8.667972087860107
+  },
+  {
+    "episode": 87,
+    "reward": -6.216371378305261,
+    "reward_ma": -5.914993601293453,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.0542617664905265,
+    "td_error": 0.506573636084795,
+    "q_mean": 1.0889418367296457,
+    "exploration": 0.4834375000000001,
+    "action_dist": {
+      "ALLOW": 0.46875,
+      "RATE_LIMIT": 0.15625,
+      "BLOCK": 0.09375,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 2784,
+    "elapsed_s": 8.750098705291748
+  },
+  {
+    "episode": 88,
+    "reward": 3.0819770134262052,
+    "reward_ma": -5.760137567825803,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.0538950830232352,
+    "td_error": 0.5085176629945636,
+    "q_mean": 1.1455526445060968,
+    "exploration": 0.47750000000000004,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.125,
+      "BLOCK": 0.34375,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.21875
+    },
+    "env_steps": 2816,
+    "elapsed_s": 8.881587982177734
+  },
+  {
+    "episode": 89,
+    "reward": 6.343068502550784,
+    "reward_ma": -5.493529022528714,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06357041129376739,
+    "td_error": 0.5406192326918244,
+    "q_mean": 1.208509672433138,
+    "exploration": 0.4715625,
+    "action_dist": {
+      "ALLOW": 0.125,
+      "RATE_LIMIT": 0.25,
+      "BLOCK": 0.40625,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 2848,
+    "elapsed_s": 8.971418857574463
+  },
+  {
+    "episode": 90,
+    "reward": -4.721516060343165,
+    "reward_ma": -5.556044262318259,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06117875131894834,
+    "td_error": 0.5474862921983004,
+    "q_mean": 1.172816151753068,
+    "exploration": 0.46562500000000007,
+    "action_dist": {
+      "ALLOW": 0.15625,
+      "RATE_LIMIT": 0.34375,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.25
+    },
+    "env_steps": 2880,
+    "elapsed_s": 9.055355072021484,
+    "val_reward": 3.0136195496592957
+  },
+  {
+    "episode": 91,
+    "reward": -7.939967446973663,
+    "reward_ma": -5.57473744805033,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05715926305856556,
+    "td_error": 0.5376023594290018,
+    "q_mean": 1.0951659586280584,
+    "exploration": 0.4596875,
+    "action_dist": {
+      "ALLOW": 0.59375,
+      "RATE_LIMIT": 0.09375,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 2912,
+    "elapsed_s": 9.346754550933838
+  },
+  {
+    "episode": 92,
+    "reward": 0.6047791042907982,
+    "reward_ma": -5.246024591155541,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.060887341503985226,
+    "td_error": 0.5381260393187404,
+    "q_mean": 1.1537530235946178,
+    "exploration": 0.4537500000000001,
+    "action_dist": {
+      "ALLOW": 0.3125,
+      "RATE_LIMIT": 0.34375,
+      "BLOCK": 0.21875,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.03125
+    },
+    "env_steps": 2944,
+    "elapsed_s": 9.432343244552612
+  },
+  {
+    "episode": 93,
+    "reward": -7.891465057458492,
+    "reward_ma": -5.340710295178636,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06123378302436322,
+    "td_error": 0.533291825093329,
+    "q_mean": 1.0884821563959122,
+    "exploration": 0.44781249999999995,
+    "action_dist": {
+      "ALLOW": 0.53125,
+      "RATE_LIMIT": 0.03125,
+      "BLOCK": 0.09375,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 2976,
+    "elapsed_s": 9.525113344192505
+  },
+  {
+    "episode": 94,
+    "reward": -9.025489191990774,
+    "reward_ma": -5.273468956379884,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.057938132085837424,
+    "td_error": 0.5147852962836623,
+    "q_mean": 1.127347830682993,
+    "exploration": 0.441875,
+    "action_dist": {
+      "ALLOW": 0.3125,
+      "RATE_LIMIT": 0.21875,
+      "BLOCK": 0.09375,
+      "CHALLENGE": 0.28125,
+      "THROTTLE": 0.09375
+    },
+    "env_steps": 3008,
+    "elapsed_s": 9.611750841140747
+  },
+  {
+    "episode": 95,
+    "reward": -5.955581525004203,
+    "reward_ma": -5.328496351666648,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05614234384847805,
+    "td_error": 0.520177616737783,
+    "q_mean": 1.161851905286312,
+    "exploration": 0.4359375,
+    "action_dist": {
+      "ALLOW": 0.15625,
+      "RATE_LIMIT": 0.28125,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 3040,
+    "elapsed_s": 9.702115058898926
+  },
+  {
+    "episode": 96,
+    "reward": -7.032594318094073,
+    "reward_ma": -5.306773939089618,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.0577583423582837,
+    "td_error": 0.5142481960356236,
+    "q_mean": 1.090004988014698,
+    "exploration": 0.43000000000000005,
+    "action_dist": {
+      "ALLOW": 0.15625,
+      "RATE_LIMIT": 0.3125,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.25,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 3072,
+    "elapsed_s": 9.787226915359497
+  },
+  {
+    "episode": 97,
+    "reward": -8.094808507890491,
+    "reward_ma": -5.334833597363429,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05062232492491603,
+    "td_error": 0.5207376182079315,
+    "q_mean": 1.130545575171709,
+    "exploration": 0.4240625000000001,
+    "action_dist": {
+      "ALLOW": 0.40625,
+      "RATE_LIMIT": 0.0625,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.34375,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 3104,
+    "elapsed_s": 9.898568630218506
+  },
+  {
+    "episode": 98,
+    "reward": -4.704987890063919,
+    "reward_ma": -5.3344726688870905,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.04939836333505809,
+    "td_error": 0.4833880700170994,
+    "q_mean": 1.1833388973027468,
+    "exploration": 0.41812499999999997,
+    "action_dist": {
+      "ALLOW": 0.25,
+      "RATE_LIMIT": 0.40625,
+      "BLOCK": 0.15625,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 3136,
+    "elapsed_s": 9.988415002822876
+  },
+  {
+    "episode": 99,
+    "reward": -8.702221890911467,
+    "reward_ma": -5.422136172896979,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06225439754780382,
+    "td_error": 0.5379263646900654,
+    "q_mean": 1.1164625529199839,
+    "exploration": 0.41218750000000004,
+    "action_dist": {
+      "ALLOW": 0.3125,
+      "RATE_LIMIT": 0.15625,
+      "BLOCK": 0.21875,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.21875
+    },
+    "env_steps": 3168,
+    "elapsed_s": 10.116511821746826
+  },
+  {
+    "episode": 100,
+    "reward": -7.895625797921141,
+    "reward_ma": -5.492038334533618,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.051893667492549866,
+    "td_error": 0.5127801550552249,
+    "q_mean": 1.0841839723289013,
+    "exploration": 0.40625,
+    "action_dist": {
+      "ALLOW": 0.53125,
+      "RATE_LIMIT": 0.09375,
+      "BLOCK": 0.0,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 3200,
+    "elapsed_s": 10.241844177246094,
+    "val_reward": 2.1783039416516154
+  },
+  {
+    "episode": 101,
+    "reward": 10.794462499640138,
+    "reward_ma": -5.057085409463689,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05504571815254167,
+    "td_error": 0.5259120659902692,
+    "q_mean": 1.1575712952762842,
+    "exploration": 0.40031250000000007,
+    "action_dist": {
+      "ALLOW": 0.125,
+      "RATE_LIMIT": 0.21875,
+      "BLOCK": 0.5,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 3232,
+    "elapsed_s": 10.497825145721436
+  },
+  {
+    "episode": 102,
+    "reward": 1.3371870886562423,
+    "reward_ma": -4.775948345601233,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06275861919857562,
+    "td_error": 0.5437219757586718,
+    "q_mean": 1.181113950908184,
+    "exploration": 0.39437500000000003,
+    "action_dist": {
+      "ALLOW": 0.125,
+      "RATE_LIMIT": 0.15625,
+      "BLOCK": 0.34375,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.21875
+    },
+    "env_steps": 3264,
+    "elapsed_s": 10.596117496490479
+  },
+  {
+    "episode": 103,
+    "reward": -6.17998058031449,
+    "reward_ma": -4.734921911110405,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06610258924774826,
+    "td_error": 0.6055103493854403,
+    "q_mean": 1.170693226158619,
+    "exploration": 0.3884375,
+    "action_dist": {
+      "ALLOW": 0.15625,
+      "RATE_LIMIT": 0.28125,
+      "BLOCK": 0.0625,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.34375
+    },
+    "env_steps": 3296,
+    "elapsed_s": 10.679858684539795
+  },
+  {
+    "episode": 104,
+    "reward": -5.877060950804304,
+    "reward_ma": -4.754414209607092,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06361029663821682,
+    "td_error": 0.5915938280522823,
+    "q_mean": 1.2247664239257574,
+    "exploration": 0.38250000000000006,
+    "action_dist": {
+      "ALLOW": 0.53125,
+      "RATE_LIMIT": 0.09375,
+      "BLOCK": 0.0625,
+      "CHALLENGE": 0.25,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 3328,
+    "elapsed_s": 10.756990909576416
+  },
+  {
+    "episode": 105,
+    "reward": -6.326893169272019,
+    "reward_ma": -4.855361365033915,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06236518477089703,
+    "td_error": 0.5786036234349012,
+    "q_mean": 1.1549924239516258,
+    "exploration": 0.3765625,
+    "action_dist": {
+      "ALLOW": 0.40625,
+      "RATE_LIMIT": 0.1875,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.25,
+      "THROTTLE": 0.03125
+    },
+    "env_steps": 3360,
+    "elapsed_s": 10.840157747268677
+  },
+  {
+    "episode": 106,
+    "reward": -8.842914021319384,
+    "reward_ma": -4.9786297394084205,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06344842095859349,
+    "td_error": 0.6090545067563653,
+    "q_mean": 1.1998262479901314,
+    "exploration": 0.3706250000000001,
+    "action_dist": {
+      "ALLOW": 0.09375,
+      "RATE_LIMIT": 0.3125,
+      "BLOCK": 0.25,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 3392,
+    "elapsed_s": 10.951506853103638
+  },
+  {
+    "episode": 107,
+    "reward": -5.36323133490561,
+    "reward_ma": -4.847158685092082,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.059099762118421495,
+    "td_error": 0.57412073854357,
+    "q_mean": 1.160588452592492,
+    "exploration": 0.36468750000000005,
+    "action_dist": {
+      "ALLOW": 0.21875,
+      "RATE_LIMIT": 0.34375,
+      "BLOCK": 0.0625,
+      "CHALLENGE": 0.3125,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 3424,
+    "elapsed_s": 11.035733222961426
+  },
+  {
+    "episode": 108,
+    "reward": 4.4645683682357875,
+    "reward_ma": -4.711214018126813,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05971197455073707,
+    "td_error": 0.5822588931769133,
+    "q_mean": 1.1413863152265549,
+    "exploration": 0.35875,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.15625,
+      "BLOCK": 0.34375,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.1875
+    },
+    "env_steps": 3456,
+    "elapsed_s": 11.12044644355774
+  },
+  {
+    "episode": 109,
+    "reward": -1.2365039066042258,
+    "reward_ma": -4.636926982524466,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06950095517095178,
+    "td_error": 0.6107948087155819,
+    "q_mean": 1.1613652650266886,
+    "exploration": 0.3528125,
+    "action_dist": {
+      "ALLOW": 0.375,
+      "RATE_LIMIT": 0.03125,
+      "BLOCK": 0.28125,
+      "CHALLENGE": 0.1875,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 3488,
+    "elapsed_s": 11.20622205734253
+  },
+  {
+    "episode": 110,
+    "reward": -6.879242419520035,
+    "reward_ma": -4.714838099270578,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.0718939935322851,
+    "td_error": 0.609003352932632,
+    "q_mean": 1.2686403151601553,
+    "exploration": 0.34687500000000004,
+    "action_dist": {
+      "ALLOW": 0.625,
+      "RATE_LIMIT": 0.09375,
+      "BLOCK": 0.0625,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 3520,
+    "elapsed_s": 11.290688276290894,
+    "val_reward": 2.297067734198852
+  },
+  {
+    "episode": 111,
+    "reward": -4.985850110742176,
+    "reward_ma": -4.792957205707439,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.07123259955551475,
+    "td_error": 0.6310139512643218,
+    "q_mean": 1.3387119472026825,
+    "exploration": 0.3409375,
+    "action_dist": {
+      "ALLOW": 0.34375,
+      "RATE_LIMIT": 0.28125,
+      "BLOCK": 0.03125,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 3552,
+    "elapsed_s": 11.64578914642334
+  },
+  {
+    "episode": 112,
+    "reward": -6.681851683748447,
+    "reward_ma": -4.792552663699308,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.07007029588567093,
+    "td_error": 0.6121143139898777,
+    "q_mean": 1.3077620342373848,
+    "exploration": 0.3350000000000001,
+    "action_dist": {
+      "ALLOW": 0.5,
+      "RATE_LIMIT": 0.0625,
+      "BLOCK": 0.0625,
+      "CHALLENGE": 0.34375,
+      "THROTTLE": 0.03125
+    },
+    "env_steps": 3584,
+    "elapsed_s": 11.772257566452026
+  },
+  {
+    "episode": 113,
+    "reward": -6.827814251911408,
+    "reward_ma": -4.801678941872872,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.07011734769912437,
+    "td_error": 0.6049008006229997,
+    "q_mean": 1.2602711450308561,
+    "exploration": 0.32906250000000004,
+    "action_dist": {
+      "ALLOW": 0.53125,
+      "RATE_LIMIT": 0.03125,
+      "BLOCK": 0.09375,
+      "CHALLENGE": 0.28125,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 3616,
+    "elapsed_s": 11.858251333236694
+  },
+  {
+    "episode": 114,
+    "reward": -5.104078697998709,
+    "reward_ma": -4.8691368506497215,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.07261030891095288,
+    "td_error": 0.6042353045195341,
+    "q_mean": 1.303716167807579,
+    "exploration": 0.323125,
+    "action_dist": {
+      "ALLOW": 0.71875,
+      "RATE_LIMIT": 0.09375,
+      "BLOCK": 0.0625,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.03125
+    },
+    "env_steps": 3648,
+    "elapsed_s": 11.948233127593994
+  },
+  {
+    "episode": 115,
+    "reward": 0.9826293214535374,
+    "reward_ma": -4.677206848287027,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06785375636536628,
+    "td_error": 0.6219776319339871,
+    "q_mean": 1.2769986595958471,
+    "exploration": 0.31718750000000007,
+    "action_dist": {
+      "ALLOW": 0.34375,
+      "RATE_LIMIT": 0.15625,
+      "BLOCK": 0.28125,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 3680,
+    "elapsed_s": 12.035596370697021
+  },
+  {
+    "episode": 116,
+    "reward": -2.898871938325483,
+    "reward_ma": -4.47222225724968,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.0660192541545257,
+    "td_error": 0.6370726516470313,
+    "q_mean": 1.2797851357609034,
+    "exploration": 0.31125,
+    "action_dist": {
+      "ALLOW": 0.25,
+      "RATE_LIMIT": 0.375,
+      "BLOCK": 0.0625,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.21875
+    },
+    "env_steps": 3712,
+    "elapsed_s": 12.122695922851562
+  },
+  {
+    "episode": 117,
+    "reward": -4.045247230548104,
+    "reward_ma": -4.357380447439772,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.0687561349477619,
+    "td_error": 0.6159494770690799,
+    "q_mean": 1.2576123476028442,
+    "exploration": 0.3053125000000001,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.34375,
+      "BLOCK": 0.09375,
+      "CHALLENGE": 0.28125,
+      "THROTTLE": 0.09375
+    },
+    "env_steps": 3744,
+    "elapsed_s": 12.208066940307617
+  },
+  {
+    "episode": 118,
+    "reward": -5.646945437134181,
+    "reward_ma": -4.4004347849771674,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06197703961515799,
+    "td_error": 0.588035118766129,
+    "q_mean": 1.2843964397907257,
+    "exploration": 0.29937499999999995,
+    "action_dist": {
+      "ALLOW": 0.40625,
+      "RATE_LIMIT": 0.03125,
+      "BLOCK": 0.03125,
+      "CHALLENGE": 0.4375,
+      "THROTTLE": 0.09375
+    },
+    "env_steps": 3776,
+    "elapsed_s": 12.333240032196045
+  },
+  {
+    "episode": 119,
+    "reward": -3.48875750759788,
+    "reward_ma": -4.5275219118857395,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06486939260503277,
+    "td_error": 0.6128405826166272,
+    "q_mean": 1.3361561354249716,
+    "exploration": 0.2934375,
+    "action_dist": {
+      "ALLOW": 0.3125,
+      "RATE_LIMIT": 0.3125,
+      "BLOCK": 0.0,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 3808,
+    "elapsed_s": 12.419799089431763
+  },
+  {
+    "episode": 120,
+    "reward": -3.87685607708272,
+    "reward_ma": -4.379333983642378,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06325670762453228,
+    "td_error": 0.5798381073400378,
+    "q_mean": 1.299915213137865,
+    "exploration": 0.2875000000000001,
+    "action_dist": {
+      "ALLOW": 0.3125,
+      "RATE_LIMIT": 0.1875,
+      "BLOCK": 0.03125,
+      "CHALLENGE": 0.3125,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 3840,
+    "elapsed_s": 12.508229732513428,
+    "val_reward": 2.9689051375755207
+  },
+  {
+    "episode": 121,
+    "reward": 1.8637945576660297,
+    "reward_ma": -4.175622020101944,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06812430353602394,
+    "td_error": 0.6042432738468051,
+    "q_mean": 1.3566070944070816,
+    "exploration": 0.28156250000000005,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.3125,
+      "BLOCK": 0.25,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.1875
+    },
+    "env_steps": 3872,
+    "elapsed_s": 12.772867202758789
+  },
+  {
+    "episode": 122,
+    "reward": -2.171922943374877,
+    "reward_ma": -4.121526817447784,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06608823750866577,
+    "td_error": 0.6055311365053058,
+    "q_mean": 1.3629756607115269,
+    "exploration": 0.2756250000000001,
+    "action_dist": {
+      "ALLOW": 0.21875,
+      "RATE_LIMIT": 0.375,
+      "BLOCK": 0.09375,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 3904,
+    "elapsed_s": 12.862176179885864
+  },
+  {
+    "episode": 123,
+    "reward": -7.062728250192643,
+    "reward_ma": -4.233182648764959,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06564627651823685,
+    "td_error": 0.567326856777072,
+    "q_mean": 1.2932937070727348,
+    "exploration": 0.26968749999999997,
+    "action_dist": {
+      "ALLOW": 0.40625,
+      "RATE_LIMIT": 0.03125,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.4375,
+      "THROTTLE": 0.0
+    },
+    "env_steps": 3936,
+    "elapsed_s": 12.947604417800903
+  },
+  {
+    "episode": 124,
+    "reward": -4.548680317022778,
+    "reward_ma": -4.2146528480475345,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06519455899251625,
+    "td_error": 0.5746002933010459,
+    "q_mean": 1.3164019845426083,
+    "exploration": 0.26375000000000004,
+    "action_dist": {
+      "ALLOW": 0.71875,
+      "RATE_LIMIT": 0.15625,
+      "BLOCK": 0.03125,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.03125
+    },
+    "env_steps": 3968,
+    "elapsed_s": 13.033670902252197
+  },
+  {
+    "episode": 125,
+    "reward": -2.912760094114035,
+    "reward_ma": -4.114260832402313,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05390430265106261,
+    "td_error": 0.5830542352050543,
+    "q_mean": 1.3153118379414082,
+    "exploration": 0.2578125,
+    "action_dist": {
+      "ALLOW": 0.25,
+      "RATE_LIMIT": 0.40625,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.03125,
+      "THROTTLE": 0.1875
+    },
+    "env_steps": 4000,
+    "elapsed_s": 13.12015438079834
+  },
+  {
+    "episode": 126,
+    "reward": -2.6091269381928917,
+    "reward_ma": -3.9744788865319323,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.054417305858805776,
+    "td_error": 0.5634481189772487,
+    "q_mean": 1.3005710504949093,
+    "exploration": 0.25187500000000007,
+    "action_dist": {
+      "ALLOW": 0.28125,
+      "RATE_LIMIT": 0.3125,
+      "BLOCK": 0.0625,
+      "CHALLENGE": 0.1875,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 4032,
+    "elapsed_s": 13.20773458480835
+  },
+  {
+    "episode": 127,
+    "reward": 1.2977638664954243,
+    "reward_ma": -3.8670651068691626,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06475276994751766,
+    "td_error": 0.5873233545571566,
+    "q_mean": 1.2845052797347307,
+    "exploration": 0.24593750000000003,
+    "action_dist": {
+      "ALLOW": 0.21875,
+      "RATE_LIMIT": 0.375,
+      "BLOCK": 0.3125,
+      "CHALLENGE": 0.0,
+      "THROTTLE": 0.09375
+    },
+    "env_steps": 4064,
+    "elapsed_s": 13.292704582214355
+  },
+  {
+    "episode": 128,
+    "reward": -6.939464885362283,
+    "reward_ma": -3.831932037024322,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06528240954503417,
+    "td_error": 0.6016239067539573,
+    "q_mean": 1.2803661786019802,
+    "exploration": 0.24,
+    "action_dist": {
+      "ALLOW": 0.5625,
+      "RATE_LIMIT": 0.0625,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.25,
+      "THROTTLE": 0.0
+    },
+    "env_steps": 4096,
+    "elapsed_s": 13.37951397895813
+  },
+  {
+    "episode": 129,
+    "reward": -4.313340892472424,
+    "reward_ma": -3.8838008470874086,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06354009540518746,
+    "td_error": 0.5735677601769567,
+    "q_mean": 1.2855016477406025,
+    "exploration": 0.23406250000000006,
+    "action_dist": {
+      "ALLOW": 0.5625,
+      "RATE_LIMIT": 0.0625,
+      "BLOCK": 0.0,
+      "CHALLENGE": 0.28125,
+      "THROTTLE": 0.09375
+    },
+    "env_steps": 4128,
+    "elapsed_s": 13.472635507583618
+  },
+  {
+    "episode": 130,
+    "reward": -3.6192585576566496,
+    "reward_ma": -3.895600536466049,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06501295592170209,
+    "td_error": 0.5915831504389644,
+    "q_mean": 1.3075184263288975,
+    "exploration": 0.22812500000000002,
+    "action_dist": {
+      "ALLOW": 0.28125,
+      "RATE_LIMIT": 0.125,
+      "BLOCK": 0.25,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.25
+    },
+    "env_steps": 4160,
+    "elapsed_s": 13.557085275650024,
+    "val_reward": 2.982843546520262
+  },
+  {
+    "episode": 131,
+    "reward": 0.9547432040309225,
+    "reward_ma": -3.758658494089005,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06070555164478719,
+    "td_error": 0.5788987139239907,
+    "q_mean": 1.2645509168505669,
+    "exploration": 0.2221875000000001,
+    "action_dist": {
+      "ALLOW": 0.25,
+      "RATE_LIMIT": 0.28125,
+      "BLOCK": 0.28125,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 4192,
+    "elapsed_s": 13.831577062606812
+  },
+  {
+    "episode": 132,
+    "reward": -0.2479682757056823,
+    "reward_ma": -3.6436683456629675,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.07405137660680339,
+    "td_error": 0.6017492329701781,
+    "q_mean": 1.2979974783957005,
+    "exploration": 0.21625000000000005,
+    "action_dist": {
+      "ALLOW": 0.28125,
+      "RATE_LIMIT": 0.40625,
+      "BLOCK": 0.0625,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 4224,
+    "elapsed_s": 13.917690992355347
+  },
+  {
+    "episode": 133,
+    "reward": -1.5650151388686595,
+    "reward_ma": -3.5515991096159985,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05316276173107326,
+    "td_error": 0.552244977094233,
+    "q_mean": 1.2666096240282059,
+    "exploration": 0.2103125,
+    "action_dist": {
+      "ALLOW": 0.875,
+      "RATE_LIMIT": 0.0,
+      "BLOCK": 0.0,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.03125
+    },
+    "env_steps": 4256,
+    "elapsed_s": 14.001604318618774
+  },
+  {
+    "episode": 134,
+    "reward": -1.9848043784574956,
+    "reward_ma": -3.474056458841425,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.054598073998931795,
+    "td_error": 0.5534477364271879,
+    "q_mean": 1.3745758272707462,
+    "exploration": 0.20437499999999997,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.40625,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.0,
+      "THROTTLE": 0.21875
+    },
+    "env_steps": 4288,
+    "elapsed_s": 14.084737539291382
+  },
+  {
+    "episode": 135,
+    "reward": 7.688676855853136,
+    "reward_ma": -3.3289420210129435,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06376572884619236,
+    "td_error": 0.6406158935278654,
+    "q_mean": 1.352483369410038,
+    "exploration": 0.19843750000000004,
+    "action_dist": {
+      "ALLOW": 0.3125,
+      "RATE_LIMIT": 0.1875,
+      "BLOCK": 0.28125,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.0
+    },
+    "env_steps": 4320,
+    "elapsed_s": 14.166861534118652
+  },
+  {
+    "episode": 136,
+    "reward": -3.466598441077767,
+    "reward_ma": -3.2894149422596994,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06949270708719268,
+    "td_error": 0.6234944183379412,
+    "q_mean": 1.3281197547912598,
+    "exploration": 0.1925,
+    "action_dist": {
+      "ALLOW": 0.34375,
+      "RATE_LIMIT": 0.28125,
+      "BLOCK": 0.03125,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 4352,
+    "elapsed_s": 14.248635292053223
+  },
+  {
+    "episode": 137,
+    "reward": -4.055430018321427,
+    "reward_ma": -3.2461961150600236,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06589237530715764,
+    "td_error": 0.6203096425160766,
+    "q_mean": 1.3241956662386656,
+    "exploration": 0.18656250000000008,
+    "action_dist": {
+      "ALLOW": 0.6875,
+      "RATE_LIMIT": 0.0625,
+      "BLOCK": 0.03125,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 4384,
+    "elapsed_s": 14.41475224494934
+  },
+  {
+    "episode": 138,
+    "reward": -3.7804282798325484,
+    "reward_ma": -3.3834442209251985,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05832819401985034,
+    "td_error": 0.5909307803958654,
+    "q_mean": 1.34447330981493,
+    "exploration": 0.18062500000000004,
+    "action_dist": {
+      "ALLOW": 0.59375,
+      "RATE_LIMIT": 0.09375,
+      "BLOCK": 0.0,
+      "CHALLENGE": 0.28125,
+      "THROTTLE": 0.03125
+    },
+    "env_steps": 4416,
+    "elapsed_s": 14.51545238494873
+  },
+  {
+    "episode": 139,
+    "reward": -5.423464464572836,
+    "reward_ma": -3.618774880267671,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06131458963500336,
+    "td_error": 0.5945548107847571,
+    "q_mean": 1.3069630302488804,
+    "exploration": 0.1746875,
+    "action_dist": {
+      "ALLOW": 0.0625,
+      "RATE_LIMIT": 0.34375,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.28125,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 4448,
+    "elapsed_s": 14.60447883605957
+  },
+  {
+    "episode": 140,
+    "reward": 4.736800092830158,
+    "reward_ma": -3.429608557204205,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05583828833186999,
+    "td_error": 0.5747758066281676,
+    "q_mean": 1.2926255762577057,
+    "exploration": 0.16875000000000007,
+    "action_dist": {
+      "ALLOW": 0.4375,
+      "RATE_LIMIT": 0.3125,
+      "BLOCK": 0.15625,
+      "CHALLENGE": 0.03125,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 4480,
+    "elapsed_s": 14.725023031234741,
+    "val_reward": 2.28107909778569
+  },
+  {
+    "episode": 141,
+    "reward": -6.821785296056697,
+    "reward_ma": -3.407244914185865,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05485961737576872,
+    "td_error": 0.5653546284884214,
+    "q_mean": 1.3437486663460732,
+    "exploration": 0.16281250000000003,
+    "action_dist": {
+      "ALLOW": 0.59375,
+      "RATE_LIMIT": 0.09375,
+      "BLOCK": 0.03125,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 4512,
+    "elapsed_s": 15.057422399520874
+  },
+  {
+    "episode": 142,
+    "reward": 6.174121597172221,
+    "reward_ma": -3.295858064328237,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.047642829071264714,
+    "td_error": 0.5708194458857179,
+    "q_mean": 1.3426914289593697,
+    "exploration": 0.1568750000000001,
+    "action_dist": {
+      "ALLOW": 0.0625,
+      "RATE_LIMIT": 0.28125,
+      "BLOCK": 0.4375,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 4544,
+    "elapsed_s": 15.190251588821411
+  },
+  {
+    "episode": 143,
+    "reward": -2.1622557065109422,
+    "reward_ma": -3.181273877309286,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06065888679586351,
+    "td_error": 0.6016197148710489,
+    "q_mean": 1.3372524492442608,
+    "exploration": 0.15093749999999995,
+    "action_dist": {
+      "ALLOW": 0.375,
+      "RATE_LIMIT": 0.21875,
+      "BLOCK": 0.0625,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.21875
+    },
+    "env_steps": 4576,
+    "elapsed_s": 15.284374237060547
+  },
+  {
+    "episode": 144,
+    "reward": 5.4433143578770675,
+    "reward_ma": -2.891897806311929,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05614383949432522,
+    "td_error": 0.6131199952214956,
+    "q_mean": 1.3607896622270346,
+    "exploration": 0.14500000000000002,
+    "action_dist": {
+      "ALLOW": 0.21875,
+      "RATE_LIMIT": 0.25,
+      "BLOCK": 0.3125,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.09375
+    },
+    "env_steps": 4608,
+    "elapsed_s": 15.37080192565918
+  },
+  {
+    "episode": 145,
+    "reward": 8.623717518860731,
+    "reward_ma": -2.6003118254346305,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06342955434229225,
+    "td_error": 0.602383503690362,
+    "q_mean": 1.4110051430761814,
+    "exploration": 0.1390625000000001,
+    "action_dist": {
+      "ALLOW": 0.09375,
+      "RATE_LIMIT": 0.25,
+      "BLOCK": 0.4375,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.09375
+    },
+    "env_steps": 4640,
+    "elapsed_s": 15.456125259399414
+  },
+  {
+    "episode": 146,
+    "reward": -2.676739735419999,
+    "reward_ma": -2.5131947337811487,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05575300520285964,
+    "td_error": 0.5783520536497235,
+    "q_mean": 1.3595506884157658,
+    "exploration": 0.13312500000000005,
+    "action_dist": {
+      "ALLOW": 0.75,
+      "RATE_LIMIT": 0.03125,
+      "BLOCK": 0.03125,
+      "CHALLENGE": 0.1875,
+      "THROTTLE": 0.0
+    },
+    "env_steps": 4672,
+    "elapsed_s": 15.540270566940308
+  },
+  {
+    "episode": 147,
+    "reward": 1.6222290909553414,
+    "reward_ma": -2.318853981804232,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.0576641900697723,
+    "td_error": 0.6226221062242985,
+    "q_mean": 1.4174148999154568,
+    "exploration": 0.12718750000000012,
+    "action_dist": {
+      "ALLOW": 0.125,
+      "RATE_LIMIT": 0.4375,
+      "BLOCK": 0.25,
+      "CHALLENGE": 0.03125,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 4704,
+    "elapsed_s": 15.627082824707031
+  },
+  {
+    "episode": 148,
+    "reward": -2.0925800729210766,
+    "reward_ma": -2.2666058254613755,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.060059912444557995,
+    "td_error": 0.5735547449439764,
+    "q_mean": 1.3902754709124565,
+    "exploration": 0.12124999999999997,
+    "action_dist": {
+      "ALLOW": 0.71875,
+      "RATE_LIMIT": 0.03125,
+      "BLOCK": 0.0,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.03125
+    },
+    "env_steps": 4736,
+    "elapsed_s": 15.724920272827148
+  },
+  {
+    "episode": 149,
+    "reward": 0.4522456896363734,
+    "reward_ma": -2.083516473850419,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05500075645977631,
+    "td_error": 0.598342782817781,
+    "q_mean": 1.370842657983303,
+    "exploration": 0.11531250000000004,
+    "action_dist": {
+      "ALLOW": 0.71875,
+      "RATE_LIMIT": 0.03125,
+      "BLOCK": 0.15625,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.03125
+    },
+    "env_steps": 4768,
+    "elapsed_s": 15.8124680519104
+  },
+  {
+    "episode": 150,
+    "reward": 4.694593066303541,
+    "reward_ma": -1.831712096565925,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05778448985074647,
+    "td_error": 0.6043043797835708,
+    "q_mean": 1.4186846986413002,
+    "exploration": 0.109375,
+    "action_dist": {
+      "ALLOW": 0.25,
+      "RATE_LIMIT": 0.3125,
+      "BLOCK": 0.25,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 4800,
+    "elapsed_s": 15.898109674453735,
+    "val_reward": 3.2336831888379445
+  },
+  {
+    "episode": 151,
+    "reward": 2.353173877759485,
+    "reward_ma": -2.0005378690035376,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06086731411051005,
+    "td_error": 0.609220770187676,
+    "q_mean": 1.4744221717119217,
+    "exploration": 0.10343750000000007,
+    "action_dist": {
+      "ALLOW": 0.21875,
+      "RATE_LIMIT": 0.4375,
+      "BLOCK": 0.21875,
+      "CHALLENGE": 0.03125,
+      "THROTTLE": 0.09375
+    },
+    "env_steps": 4832,
+    "elapsed_s": 16.166112422943115
+  },
+  {
+    "episode": 152,
+    "reward": -1.612093826144625,
+    "reward_ma": -2.0595234872995554,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05397147667827085,
+    "td_error": 0.5867683589458466,
+    "q_mean": 1.465698715299368,
+    "exploration": 0.09750000000000003,
+    "action_dist": {
+      "ALLOW": 0.125,
+      "RATE_LIMIT": 0.375,
+      "BLOCK": 0.25,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.1875
+    },
+    "env_steps": 4864,
+    "elapsed_s": 16.24973225593567
+  },
+  {
+    "episode": 153,
+    "reward": -0.8595253716279511,
+    "reward_ma": -1.9531143831258249,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.061101827915990725,
+    "td_error": 0.6261241193860769,
+    "q_mean": 1.4312745220959187,
+    "exploration": 0.09156249999999999,
+    "action_dist": {
+      "ALLOW": 0.21875,
+      "RATE_LIMIT": 0.40625,
+      "BLOCK": 0.09375,
+      "CHALLENGE": 0.1875,
+      "THROTTLE": 0.09375
+    },
+    "env_steps": 4896,
+    "elapsed_s": 16.333394050598145
+  },
+  {
+    "episode": 154,
+    "reward": 3.9468300125378217,
+    "reward_ma": -1.756636563858982,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05513936933130026,
+    "td_error": 0.5989921372383833,
+    "q_mean": 1.5133388452231884,
+    "exploration": 0.08562500000000006,
+    "action_dist": {
+      "ALLOW": 0.15625,
+      "RATE_LIMIT": 0.4375,
+      "BLOCK": 0.21875,
+      "CHALLENGE": 0.1875,
+      "THROTTLE": 0.0
+    },
+    "env_steps": 4928,
+    "elapsed_s": 16.419376134872437
+  },
+  {
+    "episode": 155,
+    "reward": 7.876304776725501,
+    "reward_ma": -1.4725726049390315,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05973623669706285,
+    "td_error": 0.637465494684875,
+    "q_mean": 1.53263184055686,
+    "exploration": 0.07968750000000002,
+    "action_dist": {
+      "ALLOW": 0.125,
+      "RATE_LIMIT": 0.4375,
+      "BLOCK": 0.375,
+      "CHALLENGE": 0.0,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 4960,
+    "elapsed_s": 16.53960609436035
+  },
+  {
+    "episode": 156,
+    "reward": 5.1704053322973955,
+    "reward_ma": -1.1923062178666959,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.054213204712141305,
+    "td_error": 0.6237444384023547,
+    "q_mean": 1.499070379883051,
+    "exploration": 0.0737500000000001,
+    "action_dist": {
+      "ALLOW": 0.0625,
+      "RATE_LIMIT": 0.21875,
+      "BLOCK": 0.4375,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 4992,
+    "elapsed_s": 16.624934434890747
+  },
+  {
+    "episode": 157,
+    "reward": -4.90609709657799,
+    "reward_ma": -1.1831635331001435,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06870807870291173,
+    "td_error": 0.6935377344489098,
+    "q_mean": 1.5888598151504993,
+    "exploration": 0.06781250000000005,
+    "action_dist": {
+      "ALLOW": 0.125,
+      "RATE_LIMIT": 0.3125,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.25,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 5024,
+    "elapsed_s": 16.714702606201172
+  },
+  {
+    "episode": 158,
+    "reward": -0.5491179648135709,
+    "reward_ma": -1.2834372597611305,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06713973288424313,
+    "td_error": 0.6846883138641715,
+    "q_mean": 1.5925708077847958,
+    "exploration": 0.06187500000000001,
+    "action_dist": {
+      "ALLOW": 0.15625,
+      "RATE_LIMIT": 0.5,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 5056,
+    "elapsed_s": 16.802855730056763
+  },
+  {
+    "episode": 159,
+    "reward": 5.916463698233626,
+    "reward_ma": -1.1403779076643736,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.07526085217250511,
+    "td_error": 0.7294606538489461,
+    "q_mean": 1.6347114965319633,
+    "exploration": 0.05593749999999997,
+    "action_dist": {
+      "ALLOW": 0.21875,
+      "RATE_LIMIT": 0.375,
+      "BLOCK": 0.25,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.0
+    },
+    "env_steps": 5088,
+    "elapsed_s": 16.88851571083069
+  },
+  {
+    "episode": 160,
+    "reward": -3.3768627610841038,
+    "reward_ma": -1.070330314495655,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06975682562915608,
+    "td_error": 0.6907412800937891,
+    "q_mean": 1.5699904076755047,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.3125,
+      "RATE_LIMIT": 0.3125,
+      "BLOCK": 0.0,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 5120,
+    "elapsed_s": 16.970966577529907,
+    "val_reward": 2.461749664337005
+  },
+  {
+    "episode": 161,
+    "reward": 3.3582718843687274,
+    "reward_ma": -0.9034478745934371,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06615586136467755,
+    "td_error": 0.6953046275302768,
+    "q_mean": 1.6189538687467575,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.3125,
+      "RATE_LIMIT": 0.1875,
+      "BLOCK": 0.375,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 5152,
+    "elapsed_s": 17.221983909606934
+  },
+  {
+    "episode": 162,
+    "reward": -5.3569041622852405,
+    "reward_ma": -0.8769489241641728,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06854806951014325,
+    "td_error": 0.6710127163678408,
+    "q_mean": 1.6137861274182796,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.84375,
+      "RATE_LIMIT": 0.09375,
+      "BLOCK": 0.0,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.0
+    },
+    "env_steps": 5184,
+    "elapsed_s": 17.309136390686035
+  },
+  {
+    "episode": 163,
+    "reward": 6.307319354174666,
+    "reward_ma": -0.6142462520424513,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06958504347130656,
+    "td_error": 0.6860293028876185,
+    "q_mean": 1.6172711849212646,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.25,
+      "RATE_LIMIT": 0.40625,
+      "BLOCK": 0.25,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.03125
+    },
+    "env_steps": 5216,
+    "elapsed_s": 17.39906930923462
+  },
+  {
+    "episode": 164,
+    "reward": -0.636571615333937,
+    "reward_ma": -0.5248961103891558,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.07061075943056494,
+    "td_error": 0.6693580960854888,
+    "q_mean": 1.5173971876502037,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.96875,
+      "RATE_LIMIT": 0.0,
+      "BLOCK": 0.0,
+      "CHALLENGE": 0.03125,
+      "THROTTLE": 0.0
+    },
+    "env_steps": 5248,
+    "elapsed_s": 17.485721826553345
+  },
+  {
+    "episode": 165,
+    "reward": 1.1264902850026,
+    "reward_ma": -0.5220188911181746,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.07051146251615137,
+    "td_error": 0.6764800250530243,
+    "q_mean": 1.6653086133301258,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.34375,
+      "RATE_LIMIT": 0.0,
+      "BLOCK": 0.25,
+      "CHALLENGE": 0.375,
+      "THROTTLE": 0.03125
+    },
+    "env_steps": 5280,
+    "elapsed_s": 17.564567804336548
+  },
+  {
+    "episode": 166,
+    "reward": -1.0617094312379536,
+    "reward_ma": -0.48527564097642395,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.07248811074532568,
+    "td_error": 0.7171917883679271,
+    "q_mean": 1.7205427810549736,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.875,
+      "RATE_LIMIT": 0.0,
+      "BLOCK": 0.0,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.0
+    },
+    "env_steps": 5312,
+    "elapsed_s": 17.64700484275818
+  },
+  {
+    "episode": 167,
+    "reward": 1.1712799033344816,
+    "reward_ma": -0.38094509829877227,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06761200149776414,
+    "td_error": 0.7366471588611603,
+    "q_mean": 1.7403964512050152,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.25,
+      "RATE_LIMIT": 0.1875,
+      "BLOCK": 0.15625,
+      "CHALLENGE": 0.375,
+      "THROTTLE": 0.03125
+    },
+    "env_steps": 5344,
+    "elapsed_s": 17.73660373687744
+  },
+  {
+    "episode": 168,
+    "reward": 5.45373427862771,
+    "reward_ma": -0.15893150398353437,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06049962557153776,
+    "td_error": 0.6933133639395237,
+    "q_mean": 1.7121597602963448,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.15625,
+      "RATE_LIMIT": 0.34375,
+      "BLOCK": 0.40625,
+      "CHALLENGE": 0.0,
+      "THROTTLE": 0.09375
+    },
+    "env_steps": 5376,
+    "elapsed_s": 17.822970151901245
+  },
+  {
+    "episode": 169,
+    "reward": 5.953767811048005,
+    "reward_ma": 0.029919002389383244,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.069319451082265,
+    "td_error": 0.7090522609651089,
+    "q_mean": 1.6854047290980816,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.375,
+      "BLOCK": 0.34375,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.03125
+    },
+    "env_steps": 5408,
+    "elapsed_s": 17.907355546951294
+  },
+  {
+    "episode": 170,
+    "reward": -0.49289488051465785,
+    "reward_ma": 0.09759822632074451,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06089067202992737,
+    "td_error": 0.6800217889249325,
+    "q_mean": 1.7225858271121979,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.90625,
+      "RATE_LIMIT": 0.0,
+      "BLOCK": 0.0,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.0
+    },
+    "env_steps": 5440,
+    "elapsed_s": 17.992427825927734,
+    "val_reward": 3.197166543560348
+  },
+  {
+    "episode": 171,
+    "reward": -0.9413500520373737,
+    "reward_ma": 0.04149533412667641,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06630267418222502,
+    "td_error": 0.7081313142552972,
+    "q_mean": 1.6590022519230843,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.96875,
+      "RATE_LIMIT": 0.03125,
+      "BLOCK": 0.0,
+      "CHALLENGE": 0.0,
+      "THROTTLE": 0.0
+    },
+    "env_steps": 5472,
+    "elapsed_s": 18.260704517364502
+  },
+  {
+    "episode": 172,
+    "reward": 11.0384670295283,
+    "reward_ma": 0.30570313358473994,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06606513232691213,
+    "td_error": 0.6921879565343261,
+    "q_mean": 1.7427629753947258,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.0625,
+      "RATE_LIMIT": 0.09375,
+      "BLOCK": 0.5,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.28125
+    },
+    "env_steps": 5504,
+    "elapsed_s": 18.346842050552368
+  },
+  {
+    "episode": 173,
+    "reward": 5.039462677662258,
+    "reward_ma": 0.5477469521418379,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05880333628738299,
+    "td_error": 0.6313888439908624,
+    "q_mean": 1.6405623592436314,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.3125,
+      "RATE_LIMIT": 0.28125,
+      "BLOCK": 0.3125,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.0
+    },
+    "env_steps": 5536,
+    "elapsed_s": 18.43329119682312
+  },
+  {
+    "episode": 174,
+    "reward": -2.98222481120208,
+    "reward_ma": 0.579076062258252,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06056275562150404,
+    "td_error": 0.639022477902472,
+    "q_mean": 1.6222138740122318,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.84375,
+      "RATE_LIMIT": 0.03125,
+      "BLOCK": 0.03125,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.0
+    },
+    "env_steps": 5568,
+    "elapsed_s": 18.531785011291504
+  },
+  {
+    "episode": 175,
+    "reward": -4.590612325280006,
+    "reward_ma": 0.5455190176349326,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06417070707539096,
+    "td_error": 0.6345970248803496,
+    "q_mean": 1.621051825582981,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.46875,
+      "RATE_LIMIT": 0.25,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.03125,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 5600,
+    "elapsed_s": 18.66298532485962
+  },
+  {
+    "episode": 176,
+    "reward": 5.363570263325007,
+    "reward_ma": 0.7049729616652907,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05943632940761745,
+    "td_error": 0.6237182207405567,
+    "q_mean": 1.644319113343954,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.125,
+      "RATE_LIMIT": 0.28125,
+      "BLOCK": 0.40625,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 5632,
+    "elapsed_s": 18.753543376922607
+  },
+  {
+    "episode": 177,
+    "reward": 5.183646228741402,
+    "reward_ma": 0.7826906089102101,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.0544803952507209,
+    "td_error": 0.6309854062274098,
+    "q_mean": 1.6726099960505962,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.1875,
+      "RATE_LIMIT": 0.4375,
+      "BLOCK": 0.28125,
+      "CHALLENGE": 0.03125,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 5664,
+    "elapsed_s": 18.841701984405518
+  },
+  {
+    "episode": 178,
+    "reward": 1.382463779972946,
+    "reward_ma": 0.9491291822169147,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.061182656965684146,
+    "td_error": 0.6383437514305115,
+    "q_mean": 1.6339862942695618,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.375,
+      "RATE_LIMIT": 0.15625,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.3125,
+      "THROTTLE": 0.03125
+    },
+    "env_steps": 5696,
+    "elapsed_s": 18.925079107284546
+  },
+  {
+    "episode": 179,
+    "reward": -2.5265062481640848,
+    "reward_ma": 0.9848658751030817,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05984090460697189,
+    "td_error": 0.619850255548954,
+    "q_mean": 1.5824077054858208,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.6875,
+      "RATE_LIMIT": 0.0,
+      "BLOCK": 0.03125,
+      "CHALLENGE": 0.28125,
+      "THROTTLE": 0.0
+    },
+    "env_steps": 5728,
+    "elapsed_s": 19.00910210609436
+  },
+  {
+    "episode": 180,
+    "reward": 5.942778054841809,
+    "reward_ma": 1.1761066073530508,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.059849095006939024,
+    "td_error": 0.6254799198359251,
+    "q_mean": 1.6959221959114075,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.125,
+      "RATE_LIMIT": 0.21875,
+      "BLOCK": 0.46875,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 5760,
+    "elapsed_s": 19.093780040740967,
+    "val_reward": 3.6607327084343604
+  },
+  {
+    "episode": 181,
+    "reward": 3.2401102586800707,
+    "reward_ma": 1.2218139484460337,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06295306427637115,
+    "td_error": 0.6588674820959568,
+    "q_mean": 1.730126652866602,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.09375,
+      "RATE_LIMIT": 0.5,
+      "BLOCK": 0.21875,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 5792,
+    "elapsed_s": 19.337166786193848
+  },
+  {
+    "episode": 182,
+    "reward": -2.3686822128684244,
+    "reward_ma": 1.1793996697027789,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06652529421262443,
+    "td_error": 0.6422566091641784,
+    "q_mean": 1.7498124279081821,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.25,
+      "RATE_LIMIT": 0.3125,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.1875,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 5824,
+    "elapsed_s": 19.425322771072388
+  },
+  {
+    "episode": 183,
+    "reward": 2.5447305582768815,
+    "reward_ma": 1.2615945836456899,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06363864050945267,
+    "td_error": 0.6672788755968213,
+    "q_mean": 1.7054502218961716,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.15625,
+      "RATE_LIMIT": 0.4375,
+      "BLOCK": 0.28125,
+      "CHALLENGE": 0.03125,
+      "THROTTLE": 0.09375
+    },
+    "env_steps": 5856,
+    "elapsed_s": 19.5153968334198
+  },
+  {
+    "episode": 184,
+    "reward": -1.2175653097753383,
+    "reward_ma": 1.2769393650193326,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.056365890020970255,
+    "td_error": 0.6835964526981115,
+    "q_mean": 1.7348677590489388,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.8125,
+      "RATE_LIMIT": 0.03125,
+      "BLOCK": 0.0,
+      "CHALLENGE": 0.15625,
+      "THROTTLE": 0.0
+    },
+    "env_steps": 5888,
+    "elapsed_s": 19.5986590385437
+  },
+  {
+    "episode": 185,
+    "reward": -1.8816702738452875,
+    "reward_ma": 1.0855324224253644,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06120329914847389,
+    "td_error": 0.6690283250063658,
+    "q_mean": 1.7882033474743366,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.75,
+      "RATE_LIMIT": 0.0,
+      "BLOCK": 0.0,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.03125
+    },
+    "env_steps": 5920,
+    "elapsed_s": 19.685415983200073
+  },
+  {
+    "episode": 186,
+    "reward": -4.899056743304709,
+    "reward_ma": 1.0568832563808253,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05216440459480509,
+    "td_error": 0.590035593137145,
+    "q_mean": 1.7133250944316387,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.65625,
+      "RATE_LIMIT": 0.09375,
+      "BLOCK": 0.03125,
+      "CHALLENGE": 0.1875,
+      "THROTTLE": 0.03125
+    },
+    "env_steps": 5952,
+    "elapsed_s": 19.770134210586548
+  },
+  {
+    "episode": 187,
+    "reward": -2.818853853286988,
+    "reward_ma": 1.081614779681514,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.06355715711833909,
+    "td_error": 0.6759789818897843,
+    "q_mean": 1.7209452874958515,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.375,
+      "RATE_LIMIT": 0.34375,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.03125,
+      "THROTTLE": 0.125
+    },
+    "env_steps": 5984,
+    "elapsed_s": 19.860392808914185
+  },
+  {
+    "episode": 188,
+    "reward": 4.605911904221006,
+    "reward_ma": 1.2493415833625852,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05388421018142253,
+    "td_error": 0.6077948659658432,
+    "q_mean": 1.6825244165956974,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.21875,
+      "RATE_LIMIT": 0.34375,
+      "BLOCK": 0.1875,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.03125
+    },
+    "env_steps": 6016,
+    "elapsed_s": 19.946176528930664
+  },
+  {
+    "episode": 189,
+    "reward": 2.1126163626140224,
+    "reward_ma": 1.4000631999063224,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05324909187038429,
+    "td_error": 0.6266094734892249,
+    "q_mean": 1.7925246208906174,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.09375,
+      "RATE_LIMIT": 0.34375,
+      "BLOCK": 0.21875,
+      "CHALLENGE": 0.1875,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 6048,
+    "elapsed_s": 20.10701036453247
+  },
+  {
+    "episode": 190,
+    "reward": -1.1605342573051745,
+    "reward_ma": 1.2821165129036158,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05473786173388362,
+    "td_error": 0.5997957829385996,
+    "q_mean": 1.7222839333117008,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.25,
+      "RATE_LIMIT": 0.3125,
+      "BLOCK": 0.25,
+      "CHALLENGE": 0.03125,
+      "THROTTLE": 0.15625
+    },
+    "env_steps": 6080,
+    "elapsed_s": 20.204201221466064,
+    "val_reward": 3.565646229357745
+  },
+  {
+    "episode": 191,
+    "reward": -2.176576876554837,
+    "reward_ma": 1.3750206812936532,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.059649251255905256,
+    "td_error": 0.6028106007725,
+    "q_mean": 1.7563984245061874,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.625,
+      "RATE_LIMIT": 0.0625,
+      "BLOCK": 0.03125,
+      "CHALLENGE": 0.28125,
+      "THROTTLE": 0.0
+    },
+    "env_steps": 6112,
+    "elapsed_s": 20.54031229019165
+  },
+  {
+    "episode": 192,
+    "reward": -2.6582346771771466,
+    "reward_ma": 1.1983735558066655,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05401472555240616,
+    "td_error": 0.6270980667322874,
+    "q_mean": 1.7590619549155235,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.28125,
+      "RATE_LIMIT": 0.375,
+      "BLOCK": 0.0625,
+      "CHALLENGE": 0.21875,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 6144,
+    "elapsed_s": 20.643815994262695
+  },
+  {
+    "episode": 193,
+    "reward": -1.5928498621952973,
+    "reward_ma": 1.2097616726929785,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.052277417096775025,
+    "td_error": 0.6020641336217523,
+    "q_mean": 1.6687302775681019,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.71875,
+      "RATE_LIMIT": 0.125,
+      "BLOCK": 0.09375,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.0
+    },
+    "env_steps": 6176,
+    "elapsed_s": 20.77893328666687
+  },
+  {
+    "episode": 194,
+    "reward": -2.008103358386297,
+    "reward_ma": 1.0607333183677112,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.0493634301237762,
+    "td_error": 0.5947734527289867,
+    "q_mean": 1.6980547197163105,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.375,
+      "RATE_LIMIT": 0.4375,
+      "BLOCK": 0.0,
+      "CHALLENGE": 0.125,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 6208,
+    "elapsed_s": 20.87917447090149
+  },
+  {
+    "episode": 195,
+    "reward": -1.0254161108572049,
+    "reward_ma": 0.8677506457733526,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05296213993278798,
+    "td_error": 0.6100738113746047,
+    "q_mean": 1.7377244532108307,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.9375,
+      "RATE_LIMIT": 0.0,
+      "BLOCK": 0.0,
+      "CHALLENGE": 0.03125,
+      "THROTTLE": 0.03125
+    },
+    "env_steps": 6240,
+    "elapsed_s": 20.95670986175537
+  },
+  {
+    "episode": 196,
+    "reward": -0.3970371460448136,
+    "reward_ma": 0.9133446975608561,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05404837877722457,
+    "td_error": 0.6446934938430786,
+    "q_mean": 1.743924554437399,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.25,
+      "RATE_LIMIT": 0.5,
+      "BLOCK": 0.125,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.03125
+    },
+    "env_steps": 6272,
+    "elapsed_s": 21.08349919319153
+  },
+  {
+    "episode": 197,
+    "reward": -5.955836945351816,
+    "reward_ma": 0.7617833768347131,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.056897509726695716,
+    "td_error": 0.6227739229798317,
+    "q_mean": 1.7953459583222866,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.5625,
+      "RATE_LIMIT": 0.0,
+      "BLOCK": 0.3125,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.03125
+    },
+    "env_steps": 6304,
+    "elapsed_s": 21.18051791191101
+  },
+  {
+    "episode": 198,
+    "reward": -2.4465549633047505,
+    "reward_ma": 0.7547038790270395,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.0546531742438674,
+    "td_error": 0.6088571026921272,
+    "q_mean": 1.7966223321855068,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.90625,
+      "RATE_LIMIT": 0.0,
+      "BLOCK": 0.03125,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.0
+    },
+    "env_steps": 6336,
+    "elapsed_s": 21.259658575057983
+  },
+  {
+    "episode": 199,
+    "reward": -1.846305434823461,
+    "reward_ma": 0.7087328565378429,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05350095298490487,
+    "td_error": 0.6196071309968829,
+    "q_mean": 1.7781672291457653,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.875,
+      "RATE_LIMIT": 0.0,
+      "BLOCK": 0.03125,
+      "CHALLENGE": 0.09375,
+      "THROTTLE": 0.0
+    },
+    "env_steps": 6368,
+    "elapsed_s": 21.343743085861206
+  },
+  {
+    "episode": 200,
+    "reward": -1.79480542630898,
+    "reward_ma": 0.5789448866855925,
+    "length": 32,
+    "terminated": false,
+    "loss": 0.05515939384349622,
+    "td_error": 0.6430313736200333,
+    "q_mean": 1.8180817998945713,
+    "exploration": 0.050000000000000044,
+    "action_dist": {
+      "ALLOW": 0.25,
+      "RATE_LIMIT": 0.46875,
+      "BLOCK": 0.15625,
+      "CHALLENGE": 0.0625,
+      "THROTTLE": 0.0625
+    },
+    "env_steps": 6400,
+    "elapsed_s": 21.433704137802124,
+    "val_reward": 3.5886177813382005
+  }
+]
