@@ -39,7 +39,7 @@ export default function ResearchResults() {
   const [episodeSeed, setEpisodeSeed] = useState(2000);
   const selectedConfusion = diagnosticData.confusion.find(r => r.split === split && r.trainingSeed === trainingSeed);
   const selectedEpisodes = diagnosticData.episodes.filter(r => r.split === split && r.trainingSeed === trainingSeed);
-  const episode = selectedEpisodes.find(r => r.episodeSeed === (split === "test" ? episodeSeed : 1000 + (episodeSeed - 2000)));
+  const episode = selectedEpisodes.find(r => r.episodeSeed === episodeSeed);
   const trace = split === "test" && trainingSeed === 42 && episodeSeed === 2000 ? diagnosticData.trace.steps : [];
   const attackData = useMemo(() => diagnosticData.attacks
     .filter(a => a.attackType !== "none")
@@ -119,7 +119,7 @@ export default function ResearchResults() {
         <div className="grid sm:grid-cols-3 gap-3">
           <div><label htmlFor="diag-split">Evaluation split</label><select id="diag-split" value={split} onChange={e => {setSplit(e.target.value as "val" | "test");setEpisodeSeed(e.target.value === "test" ? 2000 : 1000);}}><option value="val">Validation (10 episodes)</option><option value="test">Held-out test (10 episodes)</option></select></div>
           <div><label htmlFor="diag-training-seed">Training seed</label><select id="diag-training-seed" value={trainingSeed} onChange={e => setTrainingSeed(Number(e.target.value))}>{seeds.map(s=><option key={s} value={s}>{s}</option>)}</select></div>
-          <div><label htmlFor="diag-episode-seed">Episode seed</label><select id="diag-episode-seed" value={episodeSeed} onChange={e=>setEpisodeSeed(Number(e.target.value))}>{(split === "test" ? episodeSeeds : episodeSeeds.map(s=>s-1000+1000)).map(s=><option key={s} value={s}>{s}</option>)}</select></div>
+          <div><label htmlFor="diag-episode-seed">Episode seed</label><select id="diag-episode-seed" value={episodeSeed} onChange={e=>setEpisodeSeed(Number(e.target.value))}>{(split === "test" ? episodeSeeds : episodeSeeds.map(s=>s-1000)).map(s=><option key={s} value={s}>{s}</option>)}</select></div>
         </div>
         {selectedConfusion && <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 mt-4">
           <Card><Stat label="TP · malicious blocked" value={Math.round(selectedConfusion.tp).toLocaleString()} /></Card>
