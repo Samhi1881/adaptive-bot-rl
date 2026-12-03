@@ -18,7 +18,6 @@ const stages = [
 export default function GuidedDemo() {
   const ov = useAsync(() => api("/api/results/overview"));
   const cfg = useAsync(() => api("/api/config"));
-  const [unused] = [0];
   return (
     <Page title="Guided research demonstration" subtitle="A presentation-first route through the system. Follow the sequence in order; each stage opens the working module rather than a mock screen.">
       <ErrorBox error={ov.error ?? cfg.error} />
