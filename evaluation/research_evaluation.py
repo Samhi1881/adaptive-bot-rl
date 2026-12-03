@@ -190,7 +190,7 @@ def attack_scenario_rows(runs):
 def adaptive_rows():
     # The experiment CLI default is adaptive.json; accept that and historical main_*.json names.
     files = sorted((RESULTS / "adaptive").glob("*.json"))
-    files = [p for p in files if p.name in ("adaptive.json", "summary.json") or p.name.startswith("main_")]
+    files = [p for p in files if p.name == "adaptive.json" or p.name.startswith("main_")]
     if not files:
         return [{"Traffic Condition": "post-shift regime", "Static Policy Performance": None,
                  "Adaptive Policy Performance": None, "Improvement": None, "Recovery Time": None,
@@ -198,7 +198,7 @@ def adaptive_rows():
     seeds = []
     for p in files:
         data = read_json(p) or {}
-        seeds.extend(data.get("seeds", []))
+        seeds.extend(seed for seed in data.get("seeds", []) if isinstance(seed, dict))
     if not seeds:
         return [{"Traffic Condition": "post-shift regime", "Static Policy Performance": None,
                  "Adaptive Policy Performance": None, "Improvement": None, "Recovery Time": None,
@@ -416,7 +416,7 @@ def publication_figures(runs, adaptive):
     if names:
         groups = [[r.get("test_seen", {}).get("mean_episode_reward", np.nan) for r in runs if r.get("name") == n] for n in names]
         fig, ax = plt.subplots()
-        ax.boxplot(groups, labels=[n.replace("_", "\n") for n in names], showmeans=True)
+        ax.boxplot(groups, tick_labels=[n.replace("_", "\n") for n in names], showmeans=True)
         ax.set_ylabel("Test-seen episode return"); ax.grid(axis="y")
         save_figure(fig, FIG / "statistical_analysis" / "reward_seed_boxplots")
     # D. Robustness gap distribution on same seed paired split outputs.
@@ -429,7 +429,7 @@ def publication_figures(runs, adaptive):
                 gaps.setdefault(r["name"], []).append(a-b)
         if gaps:
             fig, ax = plt.subplots()
-            ax.boxplot(list(gaps.values()), labels=[k.replace("_", "\n") for k in gaps])
+            ax.boxplot(list(gaps.values()), tick_labels=[k.replace("_", "\n") for k in gaps])
             ax.axhline(0, lw=.8, ls="--")
             ax.set_ylabel("Test-seen minus test-unseen return"); ax.grid(axis="y")
             save_figure(fig, FIG / "robustness_analysis" / "robustness_gap")
