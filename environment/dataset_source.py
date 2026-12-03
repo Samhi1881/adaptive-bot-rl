@@ -32,7 +32,7 @@ class DatasetWindowSource:
     feature_names = FEATURE_NAMES
 
     def __init__(self, processed_dir: str | Path, split: str = "train", mode: str = "natural",
-                 episode_length: int = 128, holdout_attack_types: Sequence[str] = (),
+                 episode_length: int = 128, holdout_attack_types: Sequence[str] = (), only_attack_types: Sequence[str] = (),
                  overlay: Optional[dict] = None):
         if mode not in ("natural", "mixed"):
             raise ValueError("mode must be 'natural' or 'mixed'")
@@ -66,12 +66,16 @@ class DatasetWindowSource:
         self._ix = {s: i for i, s in enumerate(STAT_NAMES)}
 
         hold = {h.strip().lower() for h in holdout_attack_types}
+        only = {h.strip().lower() for h in only_attack_types}   # mixed mode: overlay ONLY these classes
+        if hold & only:
+            raise ValueError("holdout_attack_types and only_attack_types overlap")
         # background pool: benign-only windows; attack pool: sessions with attacks
         self._benign_pool = np.flatnonzero(self._sess_cls == "none")
         self._attack_sessions: Dict[int, np.ndarray] = {}
         for sid in np.unique(self._sess_id[self._sess_cls != "none"]):
             idx = np.flatnonzero(self._sess_id == sid)
-            if self._sess_cls[idx[0]] not in hold:
+            cls0 = self._sess_cls[idx[0]]
+            if cls0 not in hold and (not only or cls0 in only):
                 self._attack_sessions[int(sid)] = idx
         if mode == "mixed":
             if len(self._benign_pool) == 0:

@@ -1,6 +1,9 @@
 # Large / generated data: never commit the dataset
+data/raw
 data/raw/*
+data/processed
 data/processed/*
+*.log
 data/splits/*
 data/metadata/*
 !data/**/.gitkeep
@@ -17,6 +20,3 @@ node_modules/
 .next/
 runs/
 wandb/
-data/raw
-data/processed
-*.log

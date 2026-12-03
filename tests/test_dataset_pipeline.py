@@ -325,3 +325,16 @@ def test_local_csvs_ignores_the_data_dictionary(tmp_path):
     (tmp_path / "iot_dataset_v7.csv").write_text("a\n1\n")
     (tmp_path / "data_dictionary_v7.csv").write_text("col,desc\n")
     assert [p.name for p in local_csvs(tmp_path)] == ["iot_dataset_v7.csv"]
+
+
+def test_only_attack_types_restricts_overlay_and_rejects_overlap(processed):
+    out, _, _ = processed
+    from environment.dataset_source import DatasetWindowSource
+    src = DatasetWindowSource(str(out), split="train", mode="mixed", episode_length=40, only_attack_types=["synflood"])
+    classes = {src._sess_cls[idx[0]] for idx in src._attack_sessions.values()}
+    assert classes == {"synflood"}
+    src2 = DatasetWindowSource(str(out), split="train", mode="mixed", episode_length=40, holdout_attack_types=["synflood"])
+    assert "synflood" not in {src2._sess_cls[idx[0]] for idx in src2._attack_sessions.values()}
+    with pytest.raises(ValueError):
+        DatasetWindowSource(str(out), split="train", mode="mixed", holdout_attack_types=["synflood"],
+                            only_attack_types=["synflood"])

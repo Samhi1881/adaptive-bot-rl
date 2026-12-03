@@ -26,7 +26,7 @@ def make_dataset_env(processed_dir: str, split: str = "train", mode: str = "natu
                      effects: Optional[ActionEffectsConfig] = None, **kwargs) -> BotTrafficEnv:
     from .dataset_source import DatasetWindowSource  # lazy: needs pandas/pyarrow + processed data
     src = DatasetWindowSource(processed_dir, split=split, mode=mode, episode_length=episode_length,
-                              **{k: v for k, v in kwargs.items() if k in ("holdout_attack_types", "overlay")})
-    env_kwargs = {k: v for k, v in kwargs.items() if k not in ("holdout_attack_types", "overlay")}
+                              **{k: v for k, v in kwargs.items() if k in ("holdout_attack_types", "only_attack_types", "overlay")})
+    env_kwargs = {k: v for k, v in kwargs.items() if k not in ("holdout_attack_types", "only_attack_types", "overlay")}
     env_kwargs.setdefault("max_steps", episode_length)
     return BotTrafficEnv(src, reward=reward, effects=effects, **env_kwargs)

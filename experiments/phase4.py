@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 
@@ -27,7 +28,7 @@ from agents.trainer import train
 from environment.factory import make_synthetic_env
 from evaluation.metrics import OracleAgent, evaluate
 
-OUT = Path("results/phase4")
+OUT = Path(os.environ.get("BOTRL_PHASE4_OUT", "results/phase4"))   # phase4_real.py points this elsewhere
 TRAIN_SCENARIOS = ["normal", "high_volume_attack", "distributed_attack", "low_and_slow", "credential_stuffing",
                    "scraping", "flash_crowd", "benign_crawler", "crawler_vs_scraper", "mixed"]
 EPISODES, LENGTH = 300, 120
