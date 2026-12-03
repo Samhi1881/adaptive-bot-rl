@@ -174,7 +174,7 @@ def main():
         json.dumps(summary, indent=2, allow_nan=True) + "\n"
     )
 
-    print("\nPILOT FINISHED", flush=True)
+    print("\nTRAINING FINISHED", flush=True)
     print(json.dumps(summary, indent=2, allow_nan=True), flush=True)
     print("\nNo test-split evaluation was performed.", flush=True)
 
