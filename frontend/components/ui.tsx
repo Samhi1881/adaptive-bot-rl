@@ -22,8 +22,13 @@ export function Field({ label, children }: { label: string; children: React.Reac
 export function NumberField({ label, value, onChange, min, max, step }: { label: string; value: number; onChange: (v: number) => void; min?: number; max?: number; step?: number }) {
   return <Field label={label}><input type="number" value={value} min={min} max={max} step={step ?? 1} onChange={(e) => onChange(Number(e.target.value))} /></Field>;
 }
-export function Select({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: string[] }) {
-  return <Field label={label}><select value={value} onChange={(e) => onChange(e.target.value)}>{options.map((o) => <option key={o}>{o}</option>)}</select></Field>;
+type SelectOption = string | { value: string; label: string };
+export function Select({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: SelectOption[] }) {
+  return <Field label={label}><select value={value} onChange={(e) => onChange(e.target.value)}>{options.map((option) => {
+    const optionValue = typeof option === "string" ? option : option.value;
+    const optionLabel = typeof option === "string" ? option : option.label;
+    return <option key={optionValue} value={optionValue}>{optionLabel}</option>;
+  })}</select></Field>;
 }
 export function ErrorBox({ error }: { error: string | null }) {
   return error ? <div role="alert" className="border border-bad/60 bg-bad/10 text-sm rounded-md px-3 py-2 my-2">{error}</div> : null;
