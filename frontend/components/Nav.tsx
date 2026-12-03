@@ -7,7 +7,7 @@ import { api } from "@/lib/api";
 export const PAGES = [
   ["/", "Overview"], ["/planner", "Experiment Planner"], ["/training", "RL Training Lab"], ["/simulator", "Traffic Simulator"], ["/hpo", "Hyperparameter Optimization"],
   ["/comparison", "Algorithm Comparison"], ["/replay", "Episode Replay"], ["/adaptive", "Adaptive Learning"],
-  ["/multi-agent", "Multi-Agent RL Lab"], ["/llm", "LLM Threat Analysis"], ["/reports", "Evaluation & Reports"],
+  ["/multi-agent", "Multi-Agent RL Lab"], ["/llm", "LLM Threat Analysis"], ["/reports", "Evaluation & Reports"], ["/research", "Research Results"],
 ] as const;
 
 export default function Nav() {
