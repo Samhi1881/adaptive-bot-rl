@@ -15,8 +15,13 @@ def create_app() -> FastAPI:
     app = FastAPI(title="Adaptive bot-traffic RL", version="0.5.0")
     # Extra allowed browser origins (e.g. a GitHub Codespaces forwarded URL): BOTRL_CORS_ORIGINS="https://x-3000.app.github.dev,..."
     extra = [o.strip() for o in os.environ.get("BOTRL_CORS_ORIGINS", "").split(",") if o.strip()]
-    app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000", "http://127.0.0.1:3000", *extra],
-                       allow_methods=["*"], allow_headers=["*"])
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["http://localhost:3000", "http://127.0.0.1:3000", *extra],
+        allow_origin_regex=r"^https://[a-zA-Z0-9-]+-3000\.app\.github\.dev$",
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
 
     @app.exception_handler(KeyError)
     async def _nf(_: Request, e: KeyError):
