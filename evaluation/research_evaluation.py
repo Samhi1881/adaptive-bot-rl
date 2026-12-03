@@ -255,6 +255,31 @@ def multi_agent_rows(runs):
 def save_tables(runs, marl, real_runs):
     OUT.mkdir(parents=True, exist_ok=True)
     algo, stat = algorithm_tables(runs)
+    # QMIX/IQL are genuinely trained and evaluated in Phase 6; add them to the overall comparison,
+    # while keeping their team-level semantics and the latency field actually emitted by evaluate_joint.
+    for name in sorted({r.get("name") for r in marl}):
+        rs = [r for r in marl if r.get("name") == name]
+        val = mean_sd([r.get("val", {}).get("mean_episode_reward") for r in rs])
+        test = mean_sd([r.get("test_seen", {}).get("mean_episode_reward") for r in rs])
+        mit = mean_sd([r.get("test_seen", {}).get("mitigation_rate") for r in rs])
+        fpr = mean_sd([r.get("test_seen", {}).get("false_positive_rate") for r in rs])
+        lat = mean_sd([r.get("test_seen", {}).get("mean_latency_ms") for r in rs])
+        gaps = []
+        for r in rs:
+            seen = number(r.get("test_seen", {}).get("mean_episode_reward"))
+            unseen = number(r.get("test_unseen", {}).get("mean_episode_reward"))
+            if seen is not None and unseen is not None:
+                gaps.append(seen - unseen)
+        gap = mean_sd(gaps)
+        algo.append({"Algorithm": name.upper() + " (team)", "Validation Return Mean": val["mean"],
+                     "Validation Return SD": val["sd"], "Test Return Mean": test["mean"],
+                     "Test Return SD": test["sd"], "Mitigation Rate": mit["mean"], "FPR": fpr["mean"],
+                     "Robustness Gap": gap["mean"], "Inference Latency ms": lat["mean"],
+                     "n_training_seeds": len(rs), "Source": "synthetic multi-agent simulator; shared team reward"})
+        stat.append({"Algorithm": name.upper() + " (team)", "Number of Seeds": test["n"],
+                     "Mean Return": test["mean"], "Standard Deviation": test["sd"],
+                     "95% CI Lower": test["lo"], "95% CI Upper": test["hi"],
+                     "Evaluation Split": "test_seen", "Source": "synthetic multi-agent simulator"})
     csv_write(OUT / "algorithm_comparison.csv", algo, list(algo[0]) if algo else ["Algorithm"])
     metric_rows = metric_definition_rows(algo)
     csv_write(OUT / "evaluation_metrics.csv", metric_rows, list(metric_rows[0]))
@@ -271,7 +296,6 @@ def save_tables(runs, marl, real_runs):
         csv_write(OUT / "real_data_statistical_summary.csv", ss, list(ss[0]) if ss else ["Algorithm"])
     return {"algorithms": algo, "metrics": metric_rows, "attacks": attack, "adaptive": adaptive,
             "multi_agent": ma, "statistics": stat, "real_data_rows": len(real_runs)}
-
 
 def set_ieee_style():
     import matplotlib
@@ -459,7 +483,7 @@ def main():
     marl = phase6_data()
     real_runs = phase4_real_data()
     data = save_tables(runs, marl, real_runs)
-    publication_figures(runs, data["adaptive"])
+    publication_figures(runs + marl, data["adaptive"])
     evaluation_report(data, runs, marl, real_runs)
     print(json.dumps({"synthetic_phase4_runs": len(runs), "multi_agent_runs": len(marl),
                       "iot_sfc_phase4_runs": len(real_runs), "tables_dir": str(OUT),
