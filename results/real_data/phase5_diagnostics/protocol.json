@@ -1,0 +1,47 @@
+{
+  "phase": 5,
+  "purpose": "diagnostic error analysis and policy behaviour analysis",
+  "algorithm": "dueling_dqn",
+  "training_seeds": [
+    42,
+    123,
+    2026,
+    3407,
+    5678
+  ],
+  "evaluation_episode_seeds": {
+    "val": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009
+    ],
+    "test": [
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009
+    ]
+  },
+  "validation_seed_source": "Phase 3 protocol",
+  "test_seed_source": "Phase 4 protocol",
+  "mode": "mixed",
+  "reward": "security_fp",
+  "episode_length": 32,
+  "training_or_tuning_performed": false,
+  "checkpoint_selection_performed": false,
+  "test_used_only_for_diagnostic_evaluation": true,
+  "interpretation_caveat": "Action effects and mitigation outcomes are counterfactual simulator assumptions, not measured real-world mitigation outcomes. Mixed traffic combines recorded benign and malicious components in a simulated overlay."
+}
