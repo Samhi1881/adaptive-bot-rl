@@ -71,7 +71,8 @@ def one_run(processed, name, seed):
     t0 = time.time()
     hist = train(agent, env, episodes=EPISODES, seed=seed)
     res = {"name": name, "seed": seed, "train_reward": reward, "train_seconds": time.time() - t0,
-           "train_reward_last20": float(np.mean([h["reward"] for h in hist[-20:]]))}
+           "train_reward_last20": float(np.mean([h["reward"] for h in hist[-20:]])),
+           "training_history": hist}
     for tag in EVALS:
         res[tag] = evaluate(agent, eval_factory(processed, tag), EVAL_SEEDS)
     return res
