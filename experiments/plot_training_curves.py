@@ -85,15 +85,34 @@ def aggregate(frame, metric):
 
 def plot_metric(summary, metric, ylabel, title, filename, validation=False):
     fig, ax = plt.subplots(figsize=(10.5, 6.2))
-    for algorithm, label in ALGORITHMS.items():
+    # Exploration schedules can be identical across algorithms. Distinct line
+    # patterns and sparse markers make coincident series identifiable without
+    # modifying the underlying logged epsilon values.
+    exploration_styles = {
+        "q_learning": ("-", "o"),
+        "sarsa": ("--", "s"),
+        "dqn": ("-.", "^"),
+        "double_dqn": (":", "D"),
+        "dueling_dqn": ((0, (5, 1)), "v"),
+        "double_dqn_per": ((0, (3, 1, 1, 1)), "P"),
+    }
+    for index, (algorithm, label) in enumerate(ALGORITHMS.items()):
         subset = summary[summary["algorithm"] == algorithm].sort_values("episode")
         if subset.empty:
             continue
         x = subset["episode"].to_numpy()
         mean = subset["mean"].to_numpy()
         sd = subset["sd"].to_numpy()
-        ax.plot(x, mean, linewidth=1.8, label=label)
-        ax.fill_between(x, mean - sd, mean + sd, alpha=0.13)
+        line_style, marker = exploration_styles.get(algorithm, ("-", None)) if metric == "exploration" else ("-", None)
+        marker_every = max(1, len(x) // 12) if metric == "exploration" else None
+        ax.plot(
+            x, mean, linewidth=1.8, label=label,
+            linestyle=line_style, marker=marker, markevery=marker_every,
+            markersize=4, markerfacecolor="white", markeredgewidth=0.9,
+            zorder=len(ALGORITHMS) - index,
+        )
+        if metric != "exploration":
+            ax.fill_between(x, mean - sd, mean + sd, alpha=0.13)
     ax.set_xlabel("Training episode")
     ax.set_ylabel(ylabel)
     ax.set_title(title)
