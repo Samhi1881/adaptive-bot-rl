@@ -509,9 +509,10 @@ def evaluation_report(data, runs, marl, real_runs):
         "The current robustness quantity is a descriptive test-seen minus test-unseen return gap. It is not the originally requested "
         "nominal-versus-shifted same-scenario estimate. A controlled paired distribution-shift protocol is needed for that causal claim.",
         "",
-        "QMIX/IQL files save team-level summaries; they do not save gateway-level reward or local action traces in the summary. "
-        "Gateway attribution, coordination efficiency and a genuine single-agent versus multi-agent matched study remain unavailable "
-        "unless per-agent rollout traces are exported.",
+        "Legacy QMIX/IQL run files contain only team-level summaries. This branch now records gateway-wise mitigation, FPR and action "
+        "distributions during Phase-6 evaluation. Individual reward is the same team reward for every gateway by the fully cooperative "
+        "reward design; it is not an independent local reward. Coordination efficiency and a matched single-agent versus multi-agent "
+        "study remain unavailable until those dedicated controls are run.",
         "",
         "Phase-4 and Phase-6 runners on this branch now persist episode-level training_history for future runs. "
         "Existing historical JSONL files created before this change still contain only aggregate training summaries, so they "
@@ -537,7 +538,7 @@ def evaluation_report(data, runs, marl, real_runs):
               "1. Persist per-episode train and validation records (reward, action counts, loss, epsilon, Q statistics, CPU, latency).",
               "2. Persist per-window evaluation traces (offered/served/mitigated legitimate and malicious volume, action, intensity, CPU, inference ms, scenario label).",
               "3. Run severity/scenario sweeps and a matched static-vs-adaptive shift protocol with shared seeds.",
-              "4. Save per-gateway local rewards/actions and team reward for MARL; add matched one-agent vs K-gateway controls.",
+              "4. Rerun Phase 6 to persist gateway-wise mitigation/FPR/action distributions; add matched one-agent vs K-gateway controls.",
               "5. Run IoT-SFC preprocess and phase4_real after downloading the official dataset.",
               "6. Only then report 95% CIs and paired tests using training seeds as replication units.",
               "",
