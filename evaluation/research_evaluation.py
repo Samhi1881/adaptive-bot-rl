@@ -405,16 +405,33 @@ def publication_figures(runs, adaptive):
             ax.axhline(0, lw=.8, ls="--")
             ax.set_ylabel("Test-seen minus test-unseen return"); ax.grid(axis="y")
             save_figure(fig, FIG / "robustness_analysis" / "robustness_gap")
-    # E. Adaptation strategy scores.
-    if adaptive:
-        strategies = [r.get("Strategy") for r in adaptive if r.get("Strategy")]
-        if strategies:
-            fig, ax = plt.subplots()
-            vals = [r.get("Adaptive Policy Performance") for r in adaptive if r.get("Strategy")]
-            ax.bar(np.arange(len(vals)), vals)
-            ax.set_xticks(np.arange(len(vals)), [s.replace("_", "\n") for s in strategies])
-            ax.set_ylabel("Final normalized post-shift score"); ax.grid(axis="y")
-            save_figure(fig, FIG / "adaptive_learning" / "adaptation_strategy_final_scores")
+    # E. Static versus adaptive strategy score trajectories from saved seed-level traces.
+    adapt_files = sorted((RESULTS / "adaptive").glob("*.json"))
+    adapt_seeds = []
+    for path in adapt_files:
+        if path.name == "summary.json":
+            continue
+        payload = read_json(path) or {}
+        adapt_seeds.extend(payload.get("seeds", []))
+    if adapt_seeds:
+        strategies = sorted({k for seed in adapt_seeds for k in seed.get("runs", {})})
+        fig, ax = plt.subplots()
+        for strategy in strategies:
+            curves = [seed.get("runs", {}).get(strategy, {}).get("score", []) for seed in adapt_seeds]
+            curves = [np.asarray(c, float) for c in curves if len(c)]
+            if not curves:
+                continue
+            n = min(len(c) for c in curves)
+            arr = np.stack([c[:n] for c in curves])
+            x = np.arange(n)
+            mean = arr.mean(axis=0)
+            sd = arr.std(axis=0, ddof=1) if len(arr) > 1 else np.zeros(n)
+            ax.plot(x, mean, label=strategy)
+            ax.fill_between(x, mean - sd, mean + sd, alpha=.12)
+        ax.set(xlabel="Post-shift adaptation evaluation checkpoint", ylabel="Normalized greedy evaluation score",
+               title="Static vs adaptive policy response (mean ± SD)")
+        ax.grid(True); ax.legend()
+        save_figure(fig, FIG / "adaptive_learning" / "static_vs_adaptive")
     # F. Security-utility trade-off: FPR vs mitigation.
     if runs:
         xs, ys, labels = [], [], []
