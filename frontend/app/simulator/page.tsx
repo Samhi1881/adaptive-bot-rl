@@ -12,7 +12,6 @@ export default function Simulator() {
   const [subject, setSubject] = useState("baseline:rule_based");
   const [seed, setSeed] = useState(0);
   const [delay, setDelay] = useState(150);
-  const [preview, setPreview] = useState<any[] | null>(null);
   const [sid, setSid] = useState<string | null>(null);
   const [steps, setSteps] = useState<any[]>([]);
   const [live, setLive] = useState(false);
@@ -23,11 +22,6 @@ export default function Simulator() {
   useEffect(() => () => ws.current?.close(), []);
   if (!cfg) return <Page title="Traffic Simulator"><ErrorBox error={cfgErr} /></Page>;
 
-  const doPreview = async () => {
-    setErr(null);
-    try { const r = await api(`/api/scenarios/generate?seed=${seed}&split=train`, { body: env }); setPreview(r.windows.map((w: any) => ({ ...w, name: r.scenario }))); }
-    catch (e: any) { setErr(e.message); }
-  };
   const begin = async () => {
     setErr(null); ws.current?.close(); setSteps([]); setPaused(false); setManual("agent");
     try {
@@ -54,11 +48,10 @@ export default function Simulator() {
           <NumberField label="Seed" value={seed} min={0} onChange={setSeed} />
           <AgentPicker value={subject} onChange={setSubject} />
           <NumberField label="Step delay (ms)" value={delay} min={0} max={5000} onChange={setDelay} />
-          <div className="flex gap-2 flex-wrap"><Btn kind="ghost" onClick={doPreview} disabled={env.source !== "synthetic"}>Preview traffic</Btn><Btn onClick={begin}>Start simulation</Btn></div>
-          <Note>Preview shows ground truth for display only; the agent never sees it.</Note>
+          <div className="flex gap-2 flex-wrap"><Btn onClick={begin}>Start simulation</Btn></div>
+          <Note>The current environment uses the IoT-SFC v8 dataset. Synthetic traffic preview is unavailable in this dataset-only configuration.</Note>
         </Card>
         <div className="lg:col-span-2 space-y-4">
-          {preview && <Card title={`Generated traffic: ${preview[0]?.name}`}><Lines data={preview} x="t" yLabel="requests" lines={[{ key: "legit", name: "legitimate" }, { key: "malicious", name: "malicious" }]} height={200} /></Card>}
           <Card title="Live control" right={<Badge tone={live ? "warn" : "mute"}>{live ? (paused ? "paused" : "running") : sid ? "finished" : "idle"}</Badge>}>
             <div className="flex flex-wrap gap-2 items-end">
               <Btn kind="ghost" onClick={togglePause} disabled={!live}>{paused ? "Resume" : "Pause"}</Btn>
