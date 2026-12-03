@@ -5,16 +5,6 @@ import { useAsync, useConfig, useRunStream } from "@/lib/hooks";
 import EnvForm, { defaultEnv } from "@/components/EnvForm";
 import { Badge, Btn, Card, ErrorBox, Field, Lines, Note, NumberField, Page, Select, Stat, statusTone } from "@/components/ui";
 
-const TRAINING_CONFIGS = [
-  { value: "dqn", label: "DQN", agent: "dqn", reward: "security_fp" },
-  { value: "double_dqn", label: "Double DQN", agent: "double_dqn", reward: "security_fp" },
-  { value: "double_dqn_per", label: "Double DQN + PER", agent: "double_dqn_per", reward: "security_fp" },
-  { value: "dueling_double_dqn_per", label: "Dueling Double DQN + PER", agent: "dueling_double_dqn_per", reward: "security_fp" },
-  { value: "ddqn_per_softmax", label: "Double DQN + PER (Softmax)", agent: "double_dqn_per", reward: "security_fp", exploration: "softmax" },
-  { value: "ddqn_per_reward_security_only", label: "Double DQN + PER (Security Reward)", agent: "double_dqn_per", reward: "security_only" },
-  { value: "ddqn_per_reward_security_qos_cost", label: "Double DQN + PER (Security + QoS Cost)", agent: "double_dqn_per", reward: "security_qos_cost" },
-];
-
 export default function Training() {
   const { cfg, error: cfgErr } = useConfig();
   const [agent, setAgent] = useState("double_dqn_per");
@@ -29,6 +19,7 @@ export default function Training() {
   const { events, status } = useRunStream(runId);
   if (!cfg) return <Page title="RL Training Lab"><ErrorBox error={cfgErr} /></Page>;
 
+  const trainingConfigs = cfg.training_configs ?? [];
   const eps = events.filter((e) => e.type === "episode");
   const last = eps[eps.length - 1];
   const hyper = () => {
@@ -36,12 +27,12 @@ export default function Training() {
     for (const [k, v] of Object.entries(hp)) { if (v === "") continue; out[k] = k === "exploration" ? v : Number(v); }
     return out;
   };
-  const selectedConfig = TRAINING_CONFIGS.find((item) => item.value === agent) ?? TRAINING_CONFIGS[2];
+  const selectedConfig = trainingConfigs.find((item: any) => item.value === agent) ?? trainingConfigs[2];
   const start = async () => {
     setErr(null);
     try {
       const hyperparams = hyper();
-      if (selectedConfig.exploration) hyperparams.exploration = selectedConfig.exploration;
+      Object.assign(hyperparams, selectedConfig.hyperparams ?? {});
       const trainingEnv = { ...env, reward: selectedConfig.reward };
       const r = await api("/api/train", { body: { agent: selectedConfig.agent, episodes, seed, env: trainingEnv, hyperparams, eval_every: evalEvery, note: `Experiment config: ${selectedConfig.value}` } });
       setRunId(r.id);
@@ -59,7 +50,7 @@ export default function Training() {
       <ErrorBox error={err} />
       <div className="grid lg:grid-cols-3 gap-4">
         <Card title="Configuration" className="lg:col-span-1 space-y-3">
-          <Select label="Training configuration" value={agent} onChange={setAgent} options={TRAINING_CONFIGS.map(({ value, label }) => ({ value, label }))} />
+          <Select label="Training configuration" value={agent} onChange={setAgent} options={trainingConfigs.map(({ value, label }: any) => ({ value, label }))} />
           <div className="grid grid-cols-3 gap-3">
             <NumberField label="Episodes" value={episodes} min={1} max={5000} onChange={setEpisodes} />
             <NumberField label="Seed" value={seed} min={0} onChange={setSeed} />
