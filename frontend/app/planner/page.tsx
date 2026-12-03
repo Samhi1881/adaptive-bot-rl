@@ -23,8 +23,8 @@ export default function Planner() {
     <ErrorBox error={error}/>
     <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
       <Card><div className="text-xs text-mute">Project phases</div><div className="text-3xl font-semibold mt-1">7</div><div className="text-xs text-mute mt-1">Sequential roadmap</div></Card>
-      <Card><div className="text-xs text-mute">Implemented & tested</div><div className="text-3xl font-semibold mt-1">5</div><div className="text-xs text-mute mt-1">Core simulator evidence</div></Card>
-      <Card><div className="text-xs text-mute">Partially validated</div><div className="text-3xl font-semibold mt-1">2</div><div className="text-xs text-mute mt-1">Real-data / provider gaps</div></Card>
+      <Card><div className="text-xs text-mute">Implemented & tested</div><div className="text-3xl font-semibold mt-1">4</div><div className="text-xs text-mute mt-1">Core simulator evidence</div></Card>
+      <Card><div className="text-xs text-mute">Partially validated</div><div className="text-3xl font-semibold mt-1">3</div><div className="text-xs text-mute mt-1">Real-data / provider gaps</div></Card>
       <Card><div className="text-xs text-mute">Registered RL agents</div><div className="text-3xl font-semibold mt-1">{agents.length}</div><div className="text-xs text-mute mt-1">Backend configuration</div></Card>
     </div>
     <Card title="Project execution sequence">
