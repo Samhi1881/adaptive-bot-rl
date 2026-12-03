@@ -31,7 +31,11 @@ export default function MultiAgent() {
   };
   const models = status.data?.models ?? [];
   const sd = saved.data;
-  const chart = roll?.steps.map((s: any) => ({ t: s.t, cpu: s.cpu, team: s.team_reward, ...Object.fromEntries(s.gateways.map((g: any) => [g.name, g.mal_offered])) }));
+  const chart = roll?.steps.map((s: any) => ({
+    t: s.t, cpu: s.cpu, team: s.team_reward,
+    ...Object.fromEntries(s.gateways.map((g: any) => [g.name, g.mal_offered])),
+    ...Object.fromEntries(s.gateways.map((g: any) => [`${g.name}_shared_reward`, s.team_reward]))
+  }));
   return (
     <Page title="Multi-Agent RL Lab" subtitle="Cooperative gateways in front of one shared backend (PettingZoo). QMIX mixes per-gateway utilities with a monotonic network; IQL is the independent-learner baseline. Simulator only.">
       <ErrorBox error={err ?? status.error} />
@@ -82,6 +86,10 @@ export default function MultiAgent() {
             <div className="grid md:grid-cols-2 gap-4">
               <Card title="Malicious requests offered per gateway"><Lines data={chart} x="t" lines={roll.steps[0].gateways.map((g: any) => ({ key: g.name }))} height={180} /></Card>
               <Card title="Shared backend CPU and team reward"><Lines data={chart} x="t" lines={[{ key: "cpu", name: "shared CPU" }, { key: "team", name: "team reward" }]} height={180} /></Card>
+              <Card title="Gateway reward comparison (shared cooperative reward)">
+                <Lines data={chart} x="t" lines={roll.steps[0].gateways.map((g: any) => ({ key: `${g.name}_shared_reward`, name: g.name }))} height={180} />
+                <Note>QMIX/IQL are fully cooperative: every gateway receives the same team reward by design. The overlapping lines are expected, not independent local rewards.</Note>
+              </Card>
             </div>
           </>}
         </div>
