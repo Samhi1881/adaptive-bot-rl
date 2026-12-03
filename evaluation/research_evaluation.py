@@ -21,7 +21,7 @@ from typing import Any
 
 import numpy as np
 
-from evaluation.statistical_tests import mean_ci, paired_comparison
+from evaluation.statistical_tests import mean_ci, paired_comparison, holm
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
@@ -485,9 +485,10 @@ def evaluation_report(data, runs, marl, real_runs):
         "Gateway attribution, coordination efficiency and a genuine single-agent versus multi-agent matched study remain unavailable "
         "unless per-agent rollout traces are exported.",
         "",
-        "The Phase-4 JSONL runner saves aggregate evaluation summaries, not episode-by-episode training histories or per-scenario rows. "
-        "Therefore several requested plots (training curves across algorithms; scenario intensity response; attack/legitimate time series) "
-        "cannot be regenerated from the currently committed result schema. New runs must persist those traces.",
+        "Phase-4 and Phase-6 runners on this branch now persist episode-level training_history for future runs. "
+        "Existing historical JSONL files created before this change still contain only aggregate training summaries, so they "
+        "cannot retroactively provide training curves. Scenario-intensity response and per-window evaluation traces are still "
+        "not persisted by the batch experiment schema and require the additional trace-logging experiment described below.",
         "",
         "## Available algorithms",
         "",
