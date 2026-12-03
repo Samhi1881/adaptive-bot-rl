@@ -1,0 +1,57 @@
+{
+  "phase": 4,
+  "purpose": "final held-out test evaluation",
+  "dataset": "processed IoT-SFC v8 windows",
+  "selected_policy": "dueling_dqn",
+  "selection_basis": "Phase 3 validation-only mean/std summary; no test data used for selection",
+  "selection_rationale": "Dueling DQN validation mean F1=0.90636 (SD=0.00632), mean reward=2.61551, mean latency=32.51418 ms. DQN has marginally higher mean F1=0.90715 but lower mean reward and higher F1 SD; Dueling DQN is selected as the balanced, more stable policy.",
+  "training_seeds": [
+    42,
+    123,
+    2026,
+    3407,
+    5678
+  ],
+  "test_episode_seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009
+  ],
+  "test_split": "test",
+  "test_used_for_training_or_selection": false,
+  "mode": "mixed",
+  "reward": "security_fp",
+  "episode_length": 32,
+  "checkpoint_rule": "best validation mean episode reward, as saved in Phase 3",
+  "baselines": [
+    "random",
+    "always_allow",
+    "always_block",
+    "rule_based"
+  ],
+  "metrics": [
+    "mean_episode_reward",
+    "precision",
+    "recall",
+    "f1",
+    "false_positive_rate",
+    "legit_acceptance",
+    "mean_latency_ms",
+    "mean_cpu",
+    "collapse_rate",
+    "inference_ms",
+    "action_allow",
+    "action_rate_limit",
+    "action_block",
+    "action_challenge",
+    "action_throttle"
+  ],
+  "caveat": "The five Dueling DQN checkpoints are independent training-seed models. Report their test mean and SD; do not select the best one by test metrics."
+}

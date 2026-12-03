@@ -1,0 +1,77 @@
+{
+  "mean_episode_reward": {
+    "mean": 1.253047439359301,
+    "sd": 0.40555740402193113,
+    "n_training_seeds": 5
+  },
+  "precision": {
+    "mean": 0.7172518522575695,
+    "sd": 0.1139012099974747,
+    "n_training_seeds": 5
+  },
+  "recall": {
+    "mean": 0.7955814863434324,
+    "sd": 0.04039908215236335,
+    "n_training_seeds": 5
+  },
+  "f1": {
+    "mean": 0.7483892358346819,
+    "sd": 0.0561569436188707,
+    "n_training_seeds": 5
+  },
+  "false_positive_rate": {
+    "mean": 0.0425056052160658,
+    "sd": 0.025867817515940528,
+    "n_training_seeds": 5
+  },
+  "legit_acceptance": {
+    "mean": 0.957494394783934,
+    "sd": 0.025867817515940496,
+    "n_training_seeds": 5
+  },
+  "mean_latency_ms": {
+    "mean": 32.797543364181784,
+    "sd": 10.064683851113248,
+    "n_training_seeds": 5
+  },
+  "mean_cpu": {
+    "mean": 0.23034230228348046,
+    "sd": 0.009608452426889276,
+    "n_training_seeds": 5
+  },
+  "collapse_rate": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "n_training_seeds": 5
+  },
+  "inference_ms": {
+    "mean": 0.27628650622318673,
+    "sd": 0.1960924218281544,
+    "n_training_seeds": 5
+  },
+  "action_allow": {
+    "mean": 0.581875,
+    "sd": 0.09841021447238088,
+    "n_training_seeds": 5
+  },
+  "action_rate_limit": {
+    "mean": 0.154375,
+    "sd": 0.06275728294389424,
+    "n_training_seeds": 5
+  },
+  "action_block": {
+    "mean": 0.20187500000000003,
+    "sd": 0.038055777320927235,
+    "n_training_seeds": 5
+  },
+  "action_challenge": {
+    "mean": 0.056874999999999995,
+    "sd": 0.05984191413633091,
+    "n_training_seeds": 5
+  },
+  "action_throttle": {
+    "mean": 0.005,
+    "sd": 0.011180339887498949,
+    "n_training_seeds": 5
+  }
+}
