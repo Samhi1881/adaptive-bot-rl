@@ -1,0 +1,19 @@
+# Large / generated data: never commit the dataset
+data/raw/*
+data/processed/*
+data/splits/*
+data/metadata/*
+!data/**/.gitkeep
+checkpoints/*
+!checkpoints/.gitkeep
+results/*
+!results/.gitkeep
+.env
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv*/
+node_modules/
+.next/
+runs/
+wandb/
