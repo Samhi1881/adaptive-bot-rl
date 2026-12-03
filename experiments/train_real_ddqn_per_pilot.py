@@ -1,10 +1,10 @@
-"""Bounded, reproducible Double DQN + PER pilot on processed IoT-SFC v8 windows.
+"""Reproducible 200-episode Double DQN + PER training run on processed IoT-SFC v8 windows.
 
 Run from the repository root:
     python -m experiments.train_real_ddqn_per_pilot
 
-This is a pilot (default 60 x 32 = 1,920 training environment steps), not the
-full Phase 4 protocol. It uses train windows for learning and validation windows
+This is a 200-episode training run (default 200 x 32 = 6,400 training
+environment steps), not the full Phase 4 protocol. It uses train windows for learning and validation windows
 for periodic model selection. The test split is never opened.
 """
 from __future__ import annotations
@@ -25,17 +25,19 @@ from environment.factory import make_dataset_env
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--processed", default="data/processed/iot_sfc_v8")
-    parser.add_argument("--episodes", type=int, default=60)
+    parser.add_argument("--episodes", type=int, default=200)
     parser.add_argument("--episode-length", type=int, default=32)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--output", default="results/real_data/ddqn_per_pilot")
+    parser.add_argument("--output", default="results/real_data/ddqn_per_200ep")
     return parser.parse_args()
 
 
 def main():
     args = parse_args()
-    if args.episodes < 1 or args.episode_length < 1:
-        raise SystemExit("--episodes and --episode-length must be positive")
+    if args.episodes < 200:
+        raise SystemExit("--episodes must be at least 200")
+    if args.episode_length < 1:
+        raise SystemExit("--episode-length must be positive")
 
     processed = Path(args.processed)
     if not (processed / "windows.parquet").is_file():
@@ -127,7 +129,7 @@ def main():
             )
 
     started = time.time()
-    print("Starting fresh Double DQN + PER pilot", flush=True)
+    print("Starting fresh Double DQN + PER training (minimum 200 episodes)", flush=True)
     print(f"Training steps (maximum): {args.episodes * args.episode_length}", flush=True)
     print(f"Output directory: {output}", flush=True)
 
