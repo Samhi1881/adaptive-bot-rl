@@ -1,0 +1,2 @@
+Attack Scenario,Evaluation Split,Attack Intensity,Mitigation Rate,FPR,Episode Reward,Backend CPU,Availability
+not separately logged,not available,,,,,,Phase-4 runner logs aggregate scenario families; no per-scenario outcomes persisted

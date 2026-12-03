@@ -1,0 +1,5 @@
+Traffic Condition,Static Policy Performance,Adaptive Policy Performance,Improvement,Recovery Time,Strategy,AUC Mean,Recovery Reached Seeds,Number of Seeds,Availability
+post-shift (severity in source experiment args),0.16522016098680303,0.7958120234342171,0.630591862447414,,adaptive_exploration,0.6998651678941645,0,5,measured normalized greedy post-shift evaluation; censored recovery times remain missing
+post-shift (severity in source experiment args),0.16522016098680303,0.8078577756287849,0.6426376146419819,,continued,0.7107420016289867,0,5,measured normalized greedy post-shift evaluation; censored recovery times remain missing
+post-shift (severity in source experiment args),0.16522016098680303,0.7831352172244764,0.6179150562376734,,per,0.7007223084557863,0,5,measured normalized greedy post-shift evaluation; censored recovery times remain missing
+post-shift (severity in source experiment args),0.16522016098680303,0.7444135712487645,0.5791934102619615,,recent_replay,0.7307663100031799,0,5,measured normalized greedy post-shift evaluation; censored recovery times remain missing

@@ -1,0 +1,6 @@
+Metric,Definition,Measured Value,Unit,Desired Direction,Availability
+Episode Return,Undiscounted sum of per-step rewards within an episode,2.8186676726988327,reward units,Higher,derived across available algorithm rows
+Mitigation Success Rate,Volume-weighted TP / (TP + FN); TP is malicious volume removed by the simulated action effect,0.8767249736492873,%,Higher,derived across available algorithm rows
+False Positive Rate,Volume-weighted FP / (FP + TN); FP is legitimate volume removed or abandoned by a challenge,0.11402862537038898,%,Lower,derived across available algorithm rows
+Robustness Gap,"Mean test-seen return minus mean test-unseen return; a descriptive split gap, not a causal shift effect",-17.55941602524844,reward units,Lower absolute gap,derived across available algorithm rows
+Inference Latency,Mean wall-clock time of policy act() per decision in evaluation,25.512814599539663,ms / decision,Lower,derived across available algorithm rows

@@ -1,0 +1,7 @@
+Gateway,Individual Reward,Mitigation Rate,FPR,Action Distribution,Evaluation Split,Availability
+team policy: iql,6.953815138210674,0.7843427739636094,0.08274493436042717,,val,legacy saved run without gateway attribution
+team policy: iql,6.291683637287823,0.7495810108100742,0.08224166155534604,,test_seen,legacy saved run without gateway attribution
+team policy: iql,13.93567362194687,0.8875128793979549,0.23575274877183397,,test_unseen,legacy saved run without gateway attribution
+team policy: qmix,5.519347754741014,0.7268657084552009,0.07009457660537195,,val,legacy saved run without gateway attribution
+team policy: qmix,5.253334457966318,0.7103225914418777,0.07285537564908653,,test_seen,legacy saved run without gateway attribution
+team policy: qmix,13.542177125961853,0.8329205791526777,0.22911472995242047,,test_unseen,legacy saved run without gateway attribution
