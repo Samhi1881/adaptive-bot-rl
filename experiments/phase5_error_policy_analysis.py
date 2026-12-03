@@ -155,7 +155,7 @@ def main():
                     group["tp"] += float(step["mal_blocked"])
                     group["fn"] += float(step["mal_offered"] - step["mal_blocked"])
                     group["fp"] += float(step["legit_blocked"])
-                    group["tn"] += float(step["legit_served"])
+                    group["tn"] += max(float(step["legit_offered"]) - float(step["legit_blocked"]), 0.0)
                     trace_rows.append({
                         "split": split, "training_seed": train_seed,
                         "episode_seed": episode_seed, **step,
