@@ -50,7 +50,21 @@ def config():
     from environment.state_builder import SYSTEM_FEATURES
     from environment.traffic_generator import TRAFFIC_FEATURES
     dflt = DQNConfig()
-    return {"agents": list(ALL_AGENTS), "learning_agents": list(LEARNING_AGENTS), "actions": list(ACTION_NAMES),
+    from experiments.phase4 import CONFIGS as PHASE4_CONFIGS
+    training_labels = {
+        "dqn": "DQN",
+        "double_dqn": "Double DQN",
+        "double_dqn_per": "Double DQN + PER",
+        "dueling_double_dqn_per": "Dueling Double DQN + PER",
+        "ddqn_per_softmax": "Double DQN + PER (Softmax)",
+        "ddqn_per_reward_security_only": "Double DQN + PER (Security Reward)",
+        "ddqn_per_reward_security_qos_cost": "Double DQN + PER (Security + QoS Cost)",
+    }
+    training_configs = [
+        {"value": name, "label": training_labels[name], "agent": agent, "hyperparams": hyperparams, "reward": reward}
+        for name, (agent, hyperparams, reward) in PHASE4_CONFIGS.items()
+    ]
+    return {"agents": list(ALL_AGENTS), "learning_agents": list(LEARNING_AGENTS), "training_configs": training_configs, "actions": list(ACTION_NAMES),
             "scenarios": [s for s in sc if s != "unseen_mixed"], "test_only_scenarios": ["unseen_mixed"],
             "reward_presets": {k: v.__dict__ if hasattr(v, "__dict__") else dict(v._asdict()) for k, v in REWARD_PRESETS.items()},
             "observation_features": list(TRAFFIC_FEATURES) + list(SYSTEM_FEATURES),
