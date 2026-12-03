@@ -180,54 +180,77 @@ def attack_scenario_rows(runs):
 
 
 def adaptive_rows():
-    files = sorted((RESULTS / "adaptive").glob("main_*.json"))
+    # The experiment CLI default is adaptive.json; accept that and historical main_*.json names.
+    files = sorted((RESULTS / "adaptive").glob("*.json"))
+    files = [p for p in files if p.name in ("adaptive.json", "summary.json") or p.name.startswith("main_")]
     if not files:
-        return [{"Traffic Condition": "distribution shift", "Static Policy Performance": None,
+        return [{"Traffic Condition": "post-shift regime", "Static Policy Performance": None,
                  "Adaptive Policy Performance": None, "Improvement": None, "Recovery Time": None,
-                 "Availability": "results/adaptive/main_*.json absent"}]
+                 "Availability": "No saved results/adaptive/*.json experiment file found"}]
     seeds = []
     for p in files:
-        seeds += read_json(p).get("seeds", [])
+        data = read_json(p) or {}
+        seeds.extend(data.get("seeds", []))
     if not seeds:
-        return []
-    names = list(seeds[0].get("runs", {}).keys())
+        return [{"Traffic Condition": "post-shift regime", "Static Policy Performance": None,
+                 "Adaptive Policy Performance": None, "Improvement": None, "Recovery Time": None,
+                 "Availability": "Files found but no seed-level runs were saved"}]
+    strategies = sorted({k for seed in seeds for k in seed.get("runs", {})})
     rows = []
-    # Existing adaptation reports save per-strategy normalised scores per episode.
-    for name in names:
-        scores = [s.get("runs", {}).get(name, {}).get("score", []) for s in seeds]
-        scores = [np.asarray(x, float) for x in scores if len(x)]
-        if not scores:
-            continue
-        common = min(map(len, scores))
-        arr = np.stack([x[:common] for x in scores])
+    static_final = []
+    for seed in seeds:
+        static = seed.get("runs", {}).get("static", {})
+        metrics = static.get("metrics", {})
+        if metrics.get("final_score") is not None:
+            static_final.append(number(metrics["final_score"]))
+        elif static.get("score"):
+            static_final.append(number(np.mean(static["score"][-3:])))
+    static_mean = float(np.nanmean([x for x in static_final if x is not None])) if any(x is not None for x in static_final) else None
+    for strategy in strategies:
+        finals, aucs, recovery = [], [], []
+        for seed in seeds:
+            run = seed.get("runs", {}).get(strategy, {})
+            metrics = run.get("metrics", {})
+            val = metrics.get("final_score")
+            if val is None and run.get("score"):
+                val = float(np.mean(run["score"][-3:]))
+            if val is not None:
+                finals.append(number(val))
+            if metrics.get("auc") is not None:
+                aucs.append(number(metrics["auc"]))
+            recovery.append(metrics.get("adaptation_time"))
+        finals = [x for x in finals if x is not None]
+        adapt_mean = float(np.mean(finals)) if finals else None
+        reached = [number(x) for x in recovery if x is not None]
         rows.append({
-            "Traffic Condition": "post-shift",
-            "Static Policy Performance": float(np.mean([s.get("runs", {}).get("static", {}).get("score", [np.nan])[-1] for s in seeds])),
-            "Adaptive Policy Performance": float(arr[:, -1].mean()),
-            "Improvement": float(arr[:, -1].mean() - np.mean([s.get("runs", {}).get("static", {}).get("score", [np.nan])[-1] for s in seeds])),
-            "Recovery Time": None,
-            "Strategy": name,
-            "Availability": "saved adaptation scores; recovery-time aggregation is not recomputed without event-level censoring records",
+            "Traffic Condition": "post-shift (severity in source experiment args)",
+            "Static Policy Performance": static_mean,
+            "Adaptive Policy Performance": adapt_mean,
+            "Improvement": adapt_mean - static_mean if adapt_mean is not None and static_mean is not None else None,
+            "Recovery Time": float(np.mean(reached)) if reached else None,
+            "Strategy": strategy,
+            "AUC Mean": float(np.mean(aucs)) if aucs else None,
+            "Recovery Reached Seeds": len(reached),
+            "Number of Seeds": len(seeds),
+            "Availability": "measured normalized greedy post-shift evaluation; censored recovery times remain missing",
         })
     return rows
-
 
 def multi_agent_rows(runs):
     if not runs:
         return [{"Gateway": None, "Individual Reward": None, "Mitigation Rate": None, "FPR": None,
-                 "Action Distribution": None, "Availability": "No results/phase6/runs_*.jsonl in repository working tree"}]
+                 "Action Distribution": None, "Availability": "No results/phase6/runs_*.jsonl found"}]
     rows = []
     for name in sorted({r.get("name") for r in runs}):
         rs = [r for r in runs if r.get("name") == name]
         for split in ("val", "test_seen", "test_unseen"):
             metrics = [r.get(split, {}) for r in rs]
-            rows.append({"Gateway": name, "Individual Reward": mean_sd([m.get("mean_episode_reward") for m in metrics])["mean"],
+            rows.append({"Gateway": "team policy: " + str(name), "Individual Reward": mean_sd([m.get("mean_episode_reward") for m in metrics])["mean"],
                          "Mitigation Rate": mean_sd([m.get("mitigation_rate") for m in metrics])["mean"],
                          "FPR": mean_sd([m.get("false_positive_rate") for m in metrics])["mean"],
                          "Action Distribution": None, "Evaluation Split": split,
-                         "Availability": "team-level saved outcomes; per-gateway attribution not persisted in experiment summaries"})
+                         "Availability": "team-level reward is shared identically by all gateways; individual gateway reward attribution is not separately defined"})
     return rows
-
 
 def save_tables(runs, marl, real_runs):
     OUT.mkdir(parents=True, exist_ok=True)
@@ -278,13 +301,13 @@ def publication_figures(runs, adaptive):
     plt = set_ieee_style()
     import matplotlib.pyplot as mpl
     # A. algorithm training curves: available only if episode-level histories were retained.
-    curve_runs = [r for r in runs if isinstance(r.get("history"), list)]
+    curve_runs = [r for r in runs if isinstance(r.get("training_history"), list)]
     if curve_runs:
         fig, ax = plt.subplots()
         for i, name in enumerate(sorted({r["name"] for r in curve_runs})):
-            curves = [r["history"] for r in curve_runs if r["name"] == name]
+            curves = [r["training_history"] for r in curve_runs if r["name"] == name]
             n = min(len(c) for c in curves)
-            arr = np.asarray([[number(x.get("reward")) or np.nan for x in c[:n]] for c in curves], float)
+            arr = np.asarray([[number(x.get("reward")) if number(x.get("reward")) is not None else np.nan for x in c[:n]] for c in curves], float)
             mean, sd = np.nanmean(arr, 0), np.nanstd(arr, 0, ddof=1) if len(arr) > 1 else np.zeros(n)
             x = np.arange(1, n + 1)
             ax.plot(x, mean, label=name)
