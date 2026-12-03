@@ -523,7 +523,10 @@ def evaluation_report(data, runs, marl, real_runs):
         "",
     ]
     names = sorted({r.get("name") for r in runs})
-    lines += [f"- {n}" for n in names] or ["- Unavailable: no results/phase4/runs_*.jsonl files found."]
+    marl_names = sorted({r.get("name") for r in marl})
+    lines += [f"- {n} (Phase 4)" for n in names] + [f"- {n} (Phase 6 cooperative)" for n in marl_names]
+    if not names and not marl_names:
+        lines.append("- Unavailable: no Phase-4 or Phase-6 result JSONL files found.")
     lines += ["", "## Dataset-backed evidence", ""]
     if real_runs:
         lines.append("IoT-SFC result runs were found. These are recorded-traffic replay with simulated counterfactual action effects; they are not real deployment measurements.")
@@ -531,7 +534,7 @@ def evaluation_report(data, runs, marl, real_runs):
         lines.append("No IoT-SFC result run JSONL files were present. Repository documentation says the dataset pipeline has not yet been executed on the original 12.63 GB CSV; no real-data model comparison is claimed.")
     lines += ["", "## Multi-agent evidence", ""]
     if marl:
-        lines.append(f"{len(marl)} saved multi-agent training runs found. Current results carry overall team metrics only.")
+        lines.append(f"{len(marl)} saved multi-agent training runs found. New-schema records include gateway-wise mitigation, FPR and action distributions; legacy records may only have team metrics.")
     else:
         lines.append("No multi-agent result JSONL files found in the working tree.")
     lines += ["", "## Required new logging / experiments", "",
