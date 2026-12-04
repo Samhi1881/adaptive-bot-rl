@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { api, ACTION_COLORS, fmt } from "@/lib/api";
 import { useAsync, useConfig, useRunStream } from "@/lib/hooks";
 import EnvForm, { defaultEnv } from "@/components/EnvForm";
@@ -8,21 +8,16 @@ import { Badge, Btn, Card, ErrorBox, Field, Lines, Note, NumberField, Page, Sele
 export default function Training() {
   const { cfg, error: cfgErr } = useConfig();
   const [phase, setPhase] = useState("phase4");
-  const [agent, setAgent] = useState("dueling_double_dqn_per");
+  const [agent, setAgent] = useState("double_dqn_per");
   const [episodes, setEpisodes] = useState(100);
-  const [seed, setSeed] = useState(42);
+  const [seed, setSeed] = useState(0);
   const [env, setEnv] = useState(defaultEnv);
   const [hp, setHp] = useState<Record<string, string>>({});
-  const [evalEvery, setEvalEvery] = useState(20);
+  const [evalEvery, setEvalEvery] = useState(0);
   const [runId, setRunId] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const runs = useAsync(() => api("/api/runs?kind=train"));
   const { events, status } = useRunStream(runId);
-  useEffect(() => {
-    if (runId || !runs.data?.runs?.length) return;
-    const latest = runs.data.runs.find((r: any) => r.status === "running" || r.status === "queued") ?? runs.data.runs[0];
-    if (latest) setRunId(latest.id);
-  }, [runs.data, runId]);
   if (!cfg) return <Page title="RL Training Lab"><ErrorBox error={cfgErr} /></Page>;
 
   const phase2Configs = [
@@ -58,31 +53,6 @@ export default function Training() {
       runs.reload();
     } catch (e: any) { setErr(e.message); }
   };
-  const startMentorDemo = async () => {
-    setErr(null);
-    const demoEnv = {
-      source: "synthetic",
-      scenarios: ["normal", "high_volume_attack", "distributed_attack", "credential_stuffing", "mixed"],
-      reward: "security_qos_cost",
-      length: 120,
-      attack_volume_scale: 1,
-      dataset_mode: "mixed",
-    };
-    try {
-      const r = await api("/api/train", { body: {
-        agent: "dueling_double_dqn_per", episodes: 100, seed: 42, env: demoEnv,
-        hyperparams: {}, eval_every: 20,
-        note: "Mentor demo - Dueling Double DQN with prioritized replay",
-      } });
-      setAgent("dueling_double_dqn_per");
-      setEpisodes(100);
-      setSeed(42);
-      setEvalEvery(20);
-      setEnv(demoEnv as any);
-      setRunId(r.id);
-      runs.reload();
-    } catch (e: any) { setErr(e.message); }
-  };
   const stop = async () => { try { await api(`/api/runs/${runId}/stop`, { method: "POST" }); } catch (e: any) { setErr(e.message); } };
   const del = async (id: string) => { try { await api(`/api/runs/${id}`, { method: "DELETE" }); if (id === runId) setRunId(null); runs.reload(); } catch (e: any) { setErr(e.message); } };
   const hpField = (k: string, label: string, ph: string) => <Field label={label}><input placeholder={ph} value={hp[k] ?? ""} onChange={(e) => setHp({ ...hp, [k]: e.target.value })} /></Field>;
@@ -90,7 +60,7 @@ export default function Training() {
   const actionData = eps.map((e) => ({ episode: e.episode, ...e.action_dist }));
 
   return (
-    <Page title="RL Training Lab" subtitle="One-click mentor demo plus live reward, loss, exploration and action-mix metrics. Existing active runs reconnect automatically.">
+    <Page title="RL Training Lab" subtitle="Configure and train an agent in a background worker; metrics stream live over a WebSocket.">
       <ErrorBox error={err} />
       <div className="grid lg:grid-cols-3 gap-4">
         <Card title="Experiment setup" className="lg:col-span-1 space-y-3">
@@ -108,7 +78,7 @@ export default function Training() {
             <Field label="Exploration"><select value={hp.exploration ?? ""} onChange={(e) => setHp({ ...hp, exploration: e.target.value })}><option value="">default</option><option>epsilon_greedy</option><option>softmax</option></select></Field>
           </div>
           <Note>Blank fields use agent defaults. Q-Learning and SARSA use tabular updates; neural-network-only settings are ignored for these agents. Phase 4 entries apply their registered reward and exploration overrides.</Note>
-          <div className="flex flex-wrap gap-2"><Btn onClick={startMentorDemo} disabled={running}>Start mentor demo</Btn><Btn kind="ghost" onClick={start} disabled={running}>Start custom training</Btn><Btn kind="danger" onClick={stop} disabled={!running || !runId}>Stop</Btn></div>
+          <div className="flex gap-2"><Btn onClick={start} disabled={running}>Start training</Btn><Btn kind="danger" onClick={stop} disabled={!running || !runId}>Stop</Btn></div>
         </Card>
         <div className="lg:col-span-2 space-y-4">
           <Card title={runId ? `Run ${runId}` : "No active run"} right={<Badge tone={statusTone(status)}>{status}</Badge>}>
